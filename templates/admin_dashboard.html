@@ -915,6 +915,11 @@ header .logout {
 }
 </style>
 
+
+    <style id="mu-page-ready-style">
+      html:not(.mu-page-ready) body { visibility: hidden !important; }
+      html.mu-page-ready body { visibility: visible !important; }
+    </style>
 </head>
 
 <body>
@@ -1314,6 +1319,20 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('resize',function(){nav.classList.remove('is-hidden');previousY=Math.max(0,window.scrollY||0);},{passive:true});
 })();
 </script>
+
+    <script id="mu-page-ready-script">
+      (function () {
+        function revealMarketplace() {
+          document.documentElement.classList.add('mu-page-ready');
+        }
+        if (document.readyState === 'complete') {
+          revealMarketplace();
+        } else {
+          window.addEventListener('load', revealMarketplace, { once: true });
+          window.setTimeout(revealMarketplace, 2500);
+        }
+      })();
+    </script>
 </body>
 </html> id="admin-login-management"
 
