@@ -570,6 +570,11 @@ header .logout {
 }
 </style>
 
+
+    <style id="mu-page-ready-style">
+      html:not(.mu-page-ready) body { visibility: hidden !important; }
+      html.mu-page-ready body { visibility: visible !important; }
+    </style>
 </head>
 
 <body>
@@ -1123,6 +1128,20 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 <style id="mu-left-search-button">.dashboard-search-submit{display:grid!important;width:40px;height:40px;min-width:40px!important;flex:0 0 40px;place-items:center;border:0!important;border-radius:50%!important;background:transparent!important;padding:0!important;box-shadow:none!important;cursor:pointer}.dashboard-search-submit img{display:block!important;width:23px;height:23px;object-fit:contain}</style>
+
+    <script id="mu-page-ready-script">
+      (function () {
+        function revealMarketplace() {
+          document.documentElement.classList.add('mu-page-ready');
+        }
+        if (document.readyState === 'complete') {
+          revealMarketplace();
+        } else {
+          window.addEventListener('load', revealMarketplace, { once: true });
+          window.setTimeout(revealMarketplace, 2500);
+        }
+      })();
+    </script>
 </body>
 </html>
 
