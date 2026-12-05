@@ -493,7 +493,9 @@ header .logout {
 
 <div class="dashboard-search-wrap">
   <form class="dashboard-search" action="{{ url_for('home') }}" method="get" role="search">
-    <span class="dashboard-search-icon" aria-hidden="true">⌕</span>
+    <button type="submit" class="dashboard-search-submit" aria-label="Search marketplace" title="Search">
+      <img src="{{ url_for('static', filename='images/branding/search-icon.png') }}" alt="" aria-hidden="true">
+    </button>
     <input type="search" name="q" placeholder="Search products, categories and more..." aria-label="Search marketplace" autocomplete="off">
     
   </form>
