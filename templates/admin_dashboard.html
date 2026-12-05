@@ -1293,6 +1293,27 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 </style>
 
+
+<script id="mu-auto-hide-bottom-nav">
+(function(){
+  const nav=document.querySelector('.mu-bottom-nav');
+  if(!nav) return;
+  let previousY=Math.max(0,window.scrollY||0);
+  let ticking=false;
+  const threshold=8;
+  function update(){
+    const currentY=Math.max(0,window.scrollY||0);
+    const delta=currentY-previousY;
+    const atPageBottom=(window.innerHeight+currentY)>=document.documentElement.scrollHeight-4;
+    if(currentY<50 || atPageBottom || delta < -threshold){nav.classList.remove('is-hidden');}
+    else if(delta > threshold){nav.classList.add('is-hidden');}
+    previousY=currentY;
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){window.requestAnimationFrame(update);ticking=true;}},{passive:true});
+  window.addEventListener('resize',function(){nav.classList.remove('is-hidden');previousY=Math.max(0,window.scrollY||0);},{passive:true});
+})();
+</script>
 </body>
 </html> id="admin-login-management"
 
