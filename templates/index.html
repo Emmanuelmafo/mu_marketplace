@@ -489,7 +489,9 @@
 
         <form class="search home-filter-search" action="{{ url_for('home') }}" method="get" role="search">
             <div class="home-search-main">
-                <img class="home-search-logo" src="{{ url_for('static', filename='images/branding/search-icon.png') }}" alt="" aria-hidden="true">
+                <button type="submit" class="home-search-submit" aria-label="Search products" title="Search">
+                    <img class="home-search-logo" src="{{ url_for('static', filename='images/branding/search-icon.png') }}" alt="" aria-hidden="true">
+                </button>
                 <input type="search" name="q" value="{{ search or '' }}"
                        placeholder="Search products..." aria-label="Search for products">
 
@@ -766,6 +768,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(max-width:600px){.home-filter-search{width:100%;margin-top:18px}.home-filter-row{display:grid;grid-template-columns:1fr 1fr}.home-filter-row input,.home-filter-row select{max-width:none;min-width:0;width:100%}.home-filter-submit{grid-column:1/-1}.home-search-main input{font-size:14px}}
 
 .home-search-submit{display:none!important}.home-search-main input{width:100%;min-width:0;flex:1}.home-search-main{gap:12px}
+
+.home-search-submit{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:0!important;border-radius:50%;background:transparent!important;padding:0!important;box-shadow:none!important;cursor:pointer}.home-search-submit .home-search-logo{width:24px!important;height:24px!important;object-fit:contain;opacity:1}.home-search-submit:hover{transform:scale(1.06)}
 </style>
 <nav class="mu-bottom-nav" aria-label="Main navigation">
     <a href="{% if session.get('user_id') and session.get('user_role') == 'seller' %}{{ url_for('home') }}{% else %}{{ url_for('home') }}{% endif %}" class="active"><span class="nav-icon">⌂</span><span>Home</span></a>
