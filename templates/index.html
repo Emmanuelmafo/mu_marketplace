@@ -987,5 +987,6 @@ document.addEventListener('DOMContentLoaded', function () {
 <script id="mu-auto-hide-bottom-nav">
 (function(){const nav=document.querySelector('.mu-bottom-nav');if(!nav)return;let last=Math.max(0,window.scrollY||0),busy=false;const threshold=8;function update(){const y=Math.max(0,window.scrollY||0),delta=y-last,atBottom=window.innerHeight+y>=document.documentElement.scrollHeight-4;if(y<50||atBottom||delta < -threshold)nav.classList.remove('is-hidden');else if(delta>threshold)nav.classList.add('is-hidden');last=y;busy=false;}window.addEventListener('scroll',function(){if(!busy){busy=true;window.requestAnimationFrame(update);}},{passive:true});window.addEventListener('resize',function(){nav.classList.remove('is-hidden');last=Math.max(0,window.scrollY||0);},{passive:true});})();
 </script>
+<style id="mu-left-search-button">.home-search-submit{display:grid!important;width:42px;height:42px;flex:0 0 42px;place-items:center;border:0!important;border-radius:50%;background:transparent!important;padding:0!important;box-shadow:none!important;cursor:pointer}.home-search-submit .home-search-logo{display:block!important;width:24px!important;height:24px!important;object-fit:contain;opacity:1}</style>
 </body>
 </html>
