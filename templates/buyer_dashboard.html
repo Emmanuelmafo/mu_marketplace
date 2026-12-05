@@ -23,6 +23,9 @@
 
         /* Match the Home / My Dashboard navigation used on the homepages. */
         .mu-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:200;background:#fff;border-top:1px solid #e8e8ee;display:flex;justify-content:center;align-items:center;gap:46px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 8px rgba(20,25,45,.04);}
+        .mu-bottom-nav{will-change:transform;transition:transform .28s cubic-bezier(.2,.75,.25,1);}
+        .mu-bottom-nav.is-hidden{transform:translate3d(0,calc(100% + 18px),0);}
+        @media(prefers-reduced-motion:reduce){.mu-bottom-nav{transition:none;}}
         .mu-bottom-nav a{min-width:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-decoration:none;color:#55566b;font-size:13px;font-weight:500;padding:5px 14px;border-radius:8px;transition:color .18s ease,transform .18s ease;}
         .mu-bottom-nav a .nav-icon{font-size:27px;line-height:1;color:#777b91}
         .mu-bottom-nav a.active{background:transparent;color:#25223a}
@@ -492,7 +495,7 @@ header .logout {
   <form class="dashboard-search" action="{{ url_for('home') }}" method="get" role="search">
     <span class="dashboard-search-icon" aria-hidden="true">⌕</span>
     <input type="search" name="q" placeholder="Search products, categories and more..." aria-label="Search marketplace" autocomplete="off">
-    <button type="submit" aria-label="Search"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+    
   </form>
   <p class="dashboard-search-hint">Find what you need across MU Marketplace</p>
 </div>
@@ -887,6 +890,27 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 </style>
 
+
+<script id="mu-auto-hide-bottom-nav">
+(function(){
+  const nav=document.querySelector('.mu-bottom-nav');
+  if(!nav) return;
+  let previousY=Math.max(0,window.scrollY||0);
+  let ticking=false;
+  const threshold=8;
+  function update(){
+    const currentY=Math.max(0,window.scrollY||0);
+    const delta=currentY-previousY;
+    const atPageBottom=(window.innerHeight+currentY)>=document.documentElement.scrollHeight-4;
+    if(currentY<50 || atPageBottom || delta < -threshold){nav.classList.remove('is-hidden');}
+    else if(delta > threshold){nav.classList.add('is-hidden');}
+    previousY=currentY;
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){window.requestAnimationFrame(update);ticking=true;}},{passive:true});
+  window.addEventListener('resize',function(){nav.classList.remove('is-hidden');previousY=Math.max(0,window.scrollY||0);},{passive:true});
+})();
+</script>
 </body>
 </html>
 
