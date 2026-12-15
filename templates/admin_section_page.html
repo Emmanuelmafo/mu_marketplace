@@ -689,10 +689,7 @@ main.container .admin-login-management {
 @media(max-width:650px){header{padding:13px 4%!important}.container{padding:22px 4%!important}}
 </style>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
-
-<style id="mu-page-ready-style">html:not(.mu-page-ready) body{visibility:hidden!important}html.mu-page-ready body{visibility:visible!important}</style>
-</head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}"></head>
 <body>
 <header>
     <div class="brand-lockup"><img src="{{ url_for('static', filename='images/branding/mu-marketplace-logo.png') }}" alt="MU Marketplace logo"><h2>MU Marketplace Admin</h2></div>
@@ -741,8 +738,5 @@ main.container .admin-login-management {
  document.addEventListener('click',function(event){if(!panel.contains(event.target)&&!bell.contains(event.target))panel.classList.remove('open')});
 })();
 </script>
-<script src="{{ url_for('static', filename='js/pull-to-refresh.js') }}" defer></script>
-
-<script id="mu-page-ready-script">(function(){function reveal(){document.documentElement.classList.add('mu-page-ready')}if(document.readyState==='complete'){reveal()}else{window.addEventListener('load',reveal,{once:true});window.setTimeout(reveal,2500)}})();</script>
-</body>
+<script src="{{ url_for('static', filename='js/pull-to-refresh.js') }}" defer></script></body>
 </html>
