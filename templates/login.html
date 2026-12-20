@@ -112,7 +112,26 @@
         }
     </style>
 
-<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}"></head>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+<style id="mu-photo-auth">
+body {
+  position: relative;
+  isolation: isolate;
+  background: #123c2c url("https://images.pexels.com/photos/32102402/pexels-photo-32102402.jpeg?auto=compress&cs=tinysrgb&w=1800") center/cover fixed no-repeat !important;
+}
+body::before {
+  content:""; position:fixed; inset:0; z-index:-1;
+  background:linear-gradient(120deg,rgba(5,25,18,.78),rgba(5,25,18,.35));
+}
+.login-card {
+  border:1px solid rgba(255,255,255,.45);
+  border-radius:18px;
+  box-shadow:0 22px 65px rgba(0,0,0,.25);
+}
+@media(max-width:600px){body{background-attachment:scroll !important}.login-card{padding:25px 20px}}
+</style>
+
+</head>
 
 <body>
 
