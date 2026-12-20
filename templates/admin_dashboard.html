@@ -945,13 +945,25 @@ main,.container,.admin-section-content,.admin-page-content,.dashboard-content,.d
 </style>
 <script id="mu-dashboard-photo-rotation">
 (function(){
- var photos=["https://site-assets.novapost.com/8e0c24d7-7380-454c-9c96-9a28e9d524ba.png","https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=2000&q=85"];
+ var photos=["https://www.unimarket.com.ng/UniMarket.jpg","https://nhsy.hainanu.edu.cn/__local/9/0D/02/5ED659B0AA1D3EFCF25169BFEF6_627A11B9_326B2.jpg","https://static.toiimg.com/thumb/msid-129894230%2Cwidth-1280%2Cheight-720%2Cimgsize-368198%2Cresizemode-72%2Coverlay-toi_sw%2Cpt-32%2Cy_pad-600/photo.jpg"];
  var current=0,timer=null,reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- function show(next){var img=new Image();img.onload=function(){document.body.classList.remove("mu-slide-fade");document.body.style.setProperty("--mu-dashboard-slide",'url("'+photos[next]+'")');void document.body.offsetWidth;document.body.classList.add("mu-slide-fade");current=next;};img.src=photos[next];}
+ function show(next){
+   var img=new Image();
+   img.onload=function(){
+     document.body.classList.remove("mu-slide-fade");
+     document.body.style.setProperty("--mu-dashboard-slide",'url("'+photos[next]+'")');
+     void document.body.offsetWidth;
+     document.body.classList.add("mu-slide-fade");
+     current=next;
+   };
+   img.onerror=function(){current=next;};
+   img.src=photos[next];
+ }
  show(0);
- function start(){if(!reduced&&!timer)timer=setInterval(function(){show((current+1)%photos.length);},6000);}
+ function start(){if(!reduced&&!timer)timer=setInterval(function(){show((current+1)%photos.length);},6500);}
  function stop(){if(timer){clearInterval(timer);timer=null;}}
- document.addEventListener("visibilitychange",function(){document.hidden?stop():start();});start();
+ document.addEventListener("visibilitychange",function(){document.hidden?stop():start();});
+ start();
 })();
 </script>
 
