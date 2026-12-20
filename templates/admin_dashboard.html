@@ -913,7 +913,23 @@ header .logout {
   header .switch-account,header .logout { padding:7px 6px !important;font-size:10px !important; }
   header .icon-link { width:30px !important;height:30px !important; }
 }
-</style></head>
+</style>
+<style id="mu-photo-admin-banner">
+.welcome {
+  position:relative; isolation:isolate; overflow:hidden;
+  min-height:190px; display:flex; flex-direction:column; justify-content:center;
+  padding:30px clamp(20px,4vw,42px); margin:0 0 26px;
+  border-radius:18px; color:#fff;
+  background:#123c2c url("https://images.pexels.com/photos/32102402/pexels-photo-32102402.jpeg?auto=compress&cs=tinysrgb&w=1800") center 48%/cover no-repeat;
+  box-shadow:0 12px 28px rgba(10,35,25,.14);
+}
+.welcome::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,25,18,.88),rgba(5,25,18,.42))}
+.welcome h1,.welcome p{color:#fff !important;text-shadow:0 1px 8px rgba(0,0,0,.2)}
+.welcome h1{font-size:clamp(25px,3vw,36px);margin-bottom:8px}
+.welcome p{line-height:1.5}
+</style>
+
+</head>
 
 <body>
 
