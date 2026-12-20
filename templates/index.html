@@ -988,63 +988,49 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 <style id="mu-left-search-button">.home-search-submit{display:grid!important;width:42px;height:42px;flex:0 0 42px;place-items:center;border:0!important;border-radius:50%;background:transparent!important;padding:0!important;box-shadow:none!important;cursor:pointer}.home-search-submit .home-search-logo{display:block!important;width:24px!important;height:24px!important;object-fit:contain;opacity:1}</style>
 <style id="mu-real-photo-hero">
-/* Real licensed Pexels mall photography for the homepage hero. */
-.hero {
-    position: relative;
-    isolation: isolate;
-    min-height: 390px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    text-align: left;
-    padding: clamp(54px, 7vw, 92px) clamp(22px, 8vw, 120px);
-    overflow: hidden;
-    background-color: #123c2c;
-    background-image:
-        linear-gradient(90deg, rgba(5, 25, 18, .88) 0%, rgba(5, 25, 18, .70) 43%, rgba(5, 25, 18, .16) 100%),
-        url("https://images.pexels.com/photos/32102402/pexels-photo-32102402.jpeg?auto=compress&cs=tinysrgb&w=2000");
-    background-size: cover;
-    background-position: center 48%;
-}
-.hero h2 {
-    max-width: 760px;
-    color: #fff !important;
-    font-size: clamp(34px, 5vw, 58px);
-    line-height: 1.08;
-    text-align: left;
-    margin: 0 0 16px;
-    text-shadow: 0 2px 18px rgba(0,0,0,.22);
-}
-.hero p {
-    max-width: 590px;
-    color: rgba(255,255,255,.94);
-    font-size: clamp(16px, 1.8vw, 20px);
-    line-height: 1.55;
-    text-align: left;
-    margin: 0 0 20px;
-}
-.hero .home-filter-search {
-    width: min(760px, 100%);
-    margin: 8px 0 0;
-}
-.hero .home-filter-row { justify-content: flex-start; }
-.hero .home-search-main { box-shadow: 0 10px 28px rgba(0,0,0,.2); }
-.hero .home-filter-row input,
-.hero .home-filter-row select { box-shadow: 0 4px 14px rgba(0,0,0,.12); }
-@media (max-width: 650px) {
-    .hero {
-        min-height: 390px;
-        padding: 52px 20px;
-        background-position: 58% center;
-        background-image:
-            linear-gradient(90deg, rgba(5,25,18,.88), rgba(5,25,18,.58)),
-            url("https://images.pexels.com/photos/32102402/pexels-photo-32102402.jpeg?auto=compress&cs=tinysrgb&w=1200");
-    }
-    .hero h2 { font-size: clamp(30px, 9vw, 42px); }
-    .hero .home-filter-search { width: 100%; }
-}
+.hero{position:relative;isolation:isolate;min-height:390px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:clamp(54px,7vw,92px) clamp(22px,8vw,120px);overflow:hidden;background:#123c2c!important;background-image:none!important}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--mu-slide-image);background-size:cover;background-position:center 48%;opacity:1;transition:opacity .85s ease}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,25,18,.88) 0%,rgba(5,25,18,.70) 43%,rgba(5,25,18,.16) 100%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero h2{max-width:760px;color:#fff!important;font-size:clamp(34px,5vw,58px);line-height:1.08;text-align:left;margin:0 0 16px;text-shadow:0 2px 18px rgba(0,0,0,.22)}
+.hero p{max-width:590px;color:rgba(255,255,255,.94);font-size:clamp(16px,1.8vw,20px);line-height:1.55;text-align:left;margin:0 0 20px}
+.hero .home-filter-search{width:min(760px,100%);margin:8px 0 0}
+.hero .home-filter-row{justify-content:flex-start}
+.hero .home-search-main{box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.hero .home-filter-row input,.hero .home-filter-row select{box-shadow:0 4px 14px rgba(0,0,0,.12)}
+@media(max-width:650px){.hero{min-height:390px;padding:52px 20px}.hero::before{background-position:58% center}.hero::after{background:linear-gradient(90deg,rgba(5,25,18,.88),rgba(5,25,18,.58))}.hero h2{font-size:clamp(30px,9vw,42px)}.hero .home-filter-search{width:100%}}
+@media(prefers-reduced-motion:reduce){.hero::before{transition:none}}
 </style>
 
+<script id="mu-real-photo-slideshow">
+(function(){
+  var hero=document.querySelector(".hero");
+  if(!hero)return;
+  var photos=[
+    "https://images.pexels.com/photos/17081997/pexels-photo-17081997.jpeg?auto=compress&cs=tinysrgb&w=2000",
+    "https://images.pexels.com/photos/33762983/pexels-photo-33762983.jpeg?auto=compress&cs=tinysrgb&w=2000",
+    "https://images.pexels.com/photos/36764844/pexels-photo-36764844.jpeg?auto=compress&cs=tinysrgb&w=2000",
+    "https://images.pexels.com/photos/37080680/pexels-photo-37080680.jpeg?auto=compress&cs=tinysrgb&w=2000",
+    "https://images.pexels.com/photos/36712932/pexels-photo-36712932.jpeg?auto=compress&cs=tinysrgb&w=2000"
+  ];
+  var index=0, timer=null, reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function showNext(){
+    var next=(index+1)%photos.length;
+    var image=new Image();
+    image.onload=function(){
+      hero.style.setProperty("--mu-slide-image",'url("'+photos[next]+'")');
+      index=next;
+    };
+    image.src=photos[next];
+  }
+  var first=new Image();
+  first.onload=function(){hero.style.setProperty("--mu-slide-image",'url("'+photos[0]+'")');};
+  first.src=photos[0];
+  function start(){if(!reduced&&!timer)timer=window.setInterval(showNext,6500);}
+  function stop(){if(timer){window.clearInterval(timer);timer=null;}}
+  document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else start();});
+  start();
+})();
+</script>
 </body>
 </html>
