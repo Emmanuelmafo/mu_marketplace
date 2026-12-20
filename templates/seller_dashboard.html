@@ -588,6 +588,8 @@ header .logout {
 html{background:#eef3ef}
 body{background:transparent!important;position:relative;isolation:isolate;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--mu-dashboard-slide);background-size:cover;background-position:center;background-repeat:no-repeat;transform:translateZ(0)}
+body.mu-slide-fade::before{animation:muDashboardSlideFade .9s ease both}
+@keyframes muDashboardSlideFade{from{opacity:.25}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){body::before{transition:none}}
 /* Let the full-bleed marketplace slideshow show through the dashboard content. */
 main,.container,.admin-section-content,.admin-page-content,.dashboard-content,.dashboard-main,.content-wrapper{
@@ -599,7 +601,7 @@ main,.container,.admin-section-content,.admin-page-content,.dashboard-content,.d
 (function(){
  var photos=["https://infinity1.com.au/assets/ecommerce.png","https://i.insider.com/5f077b2ff34d0566dd5ba1c8?width=700","https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=2000&q=85"];
  var current=0,timer=null,reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- function show(next){var img=new Image();img.onload=function(){document.body.style.setProperty("--mu-dashboard-slide",'url("'+photos[next]+'")');current=next;};img.src=photos[next];}
+ function show(next){var img=new Image();img.onload=function(){document.body.classList.remove("mu-slide-fade");document.body.style.setProperty("--mu-dashboard-slide",'url("'+photos[next]+'")');void document.body.offsetWidth;document.body.classList.add("mu-slide-fade");current=next;};img.src=photos[next];}
  show(0);
  function start(){if(!reduced&&!timer)timer=setInterval(function(){show((current+1)%photos.length);},6000);}
  function stop(){if(timer){clearInterval(timer);timer=null;}}
