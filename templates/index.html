@@ -521,32 +521,32 @@
 
         <div class="category-grid">
             <button type="button" class="category category-filter active" data-category="all">
-                <img class="category-image" src="{{ url_for('static', filename='images/categories/all.webp') }}" alt="A selection of marketplace products" loading="lazy">
+                <img class="category-image" src="https://images.unsplash.com/photo- shopping?auto=format&fit=crop&w=900&q=85" alt="A selection of marketplace products" loading="lazy">
                 <h3>All Categories</h3>
             </button>
             {% for category_name, category_products in home_products|groupby('category_name') %}
                 {% set display_category = category_name or 'Other Products' %}
                 {% set category_key = display_category|lower %}
-                {% set category_image = 'all.webp' %}
+                {% set category_image = 'https://images.unsplash.com/photo- shopping?auto=format&fit=crop&w=900&q=85' %}
                 {% if 'beauty' in category_key or 'cosmetic' in category_key or 'skin' in category_key %}
-                    {% set category_image = 'beauty.webp' %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'fashion' in category_key or 'cloth' in category_key or 'shoe' in category_key or 'wear' in category_key %}
-                    {% set category_image = 'fashion.webp' %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'electronic' in category_key or 'phone' in category_key or 'computer' in category_key or 'tech' in category_key %}
-                    {% set category_image = 'electronics.webp' %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'book' in category_key or 'stationery' in category_key or 'education' in category_key %}
-                    {% set category_image = 'books.webp' %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'home' in category_key or 'furniture' in category_key or 'decor' in category_key %}
-                    {% set category_image = 'home.webp' %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'sport' in category_key or 'fitness' in category_key or 'gym' in category_key %}
-                    {% set category_image = 'sports.webp' %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'grocery' in category_key or 'food' in category_key or 'drink' in category_key %}
-                    {% set category_image = 'groceries.webp' %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'accessor' in category_key or 'jewel' in category_key or 'watch' in category_key %}
-                    {% set category_image = 'accessories.webp' %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85' %}
                 {% endif %}
                 <button type="button" class="category category-filter" data-category="{{ display_category }}">
-                    <img class="category-image" src="{{ url_for('static', filename='images/categories/' ~ category_image) }}" alt="{{ display_category }} category photo" loading="lazy">
+                    <img class="category-image" src="{{ category_image }}" alt="{{ display_category }} category photo" loading="lazy">
                     <h3>{{ display_category }}</h3>
                 </button>
             {% endfor %}
