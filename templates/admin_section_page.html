@@ -706,14 +706,56 @@ main,.container,.admin-section-content,.admin-page-content,.dashboard-content,.d
 <script id="mu-dashboard-photo-rotation">
 (function(){
  var sectionTemplate={{ section_template|tojson }};
- var photoSets={"admin_sections/admin_login_management.html":["https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1556761175-129418cb2dfe?auto=format&fit=crop&w=2000&q=85"],"admin_sections/admin_marketplace_orders.html":["https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1556742047-5c4861b8e8c3?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1556742048-4f2f9e3f6e8f?auto=format&fit=crop&w=2000&q=85"],"admin_sections/admin_financial_overview.html":["https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1554224154-22dec7ec8818?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=2000&q=85"],"admin_sections/admin_seller_finances.html":["https://images.unsplash.com/photo-1556742046-0f5c7e5f3f4f?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1556742045-0f5c7e5f3f4f?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=2000&q=85"],"admin_sections/admin_seller_payouts.html":["https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=2000&q=85","https://blog.fillogic.com/hubfs/Fillogic_BlogImage_10.jpg","https://mytuckshop.com/images/categories/relay_parcel.png"],"admin_sections/admin_marketplace_overview.html":["https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=2000&q=85","https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=2000&q=85"],"admin_sections/admin_product_enquiries.html":["https://media.smallbiztrends.com/2025/07/shop-assistant-handling-shopping-bag-to-female-customer-in-grocery-store.jpg","https://www.cronista.com/resizer/v2/J5GLVMLD6VEYFBLLB4TADIYCBM.png?auth=4b5f88ddb03f29b263c9e09d928f54756f7e881f126c752cbd9c6fe5f69165da&height=630&quality=70&smart=true&width=1200","https://i.insider.com/6821e327c6ad288d1480a02b?format=jpeg&width=1200"]};
+ /* Every admin destination gets a different campus-specific photo set. */
+ var photoSets={
+  "admin_sections/admin_login_management.html":[
+   "https://www.acesalfred.com/sites/default/files/2025-07/Campus_bookstore.jpg",
+   "https://www.isubookstore.com/site/Website%20Images/Employment/Student%20Employment.jpg"
+  ],
+  "admin_sections/admin_marketplace_orders.html":[
+   "https://www.exeter.ac.uk/v8media/specificsites/accommodation/images/collect-post.jpg",
+   "https://mailservices.columbia.edu/sites/mailservices.columbia.edu/files/styles/cu_crop/public/content/img/Package%20Predelivery/2025/Predelivery_In%20Room.JPG?itok=m1PG4S7W"
+  ],
+  "admin_sections/admin_financial_overview.html":[
+   "https://mc-gxlmmz-public.8531.cn/13238369045576.png?height=533&size=1125167&width=800",
+   "https://campusplug.ng/og-image.png"
+  ],
+  "admin_sections/admin_seller_finances.html":[
+   "https://www.alutamarket.com/altmk-hero.jpg",
+   "https://static.toiimg.com/thumb/msid-129894230%2Cwidth-1280%2Cheight-720%2Cimgsize-368198%2Cresizemode-72%2Coverlay-toi_sw%2Cpt-32%2Cy_pad-600/photo.jpg"
+  ],
+  "admin_sections/admin_seller_payouts.html":[
+   "https://www.sinounite.cn/ueditorupload/image/20260104/6390312402027923985107870.jpg",
+   "https://www.wtbu.edu.cn/_upload/article/images/1a/e0/e5d81f674ce09e4103dc2694d3aa/9ad967c6-386c-453e-8698-4e4e68d4eac4_d.jpg"
+  ],
+  "admin_sections/admin_marketplace_overview.html":[
+   "https://campus-marketplace-self.vercel.app/_next/image?q=75&url=%2Fcampus-marketplace-hero.png&w=3840",
+   "https://ndxy.ccit.edu.cn/__local/1/29/B5/420DB4EBB7A78C8A965581D4766_A34E56E0_134D29.png"
+  ],
+  "admin_sections/admin_product_enquiries.html":[
+   "https://www.baskent.edu.tr/images/icerik/32/id32_06.jpg",
+   "https://www.gdep.edu.cn/__local/9/05/85/3C4955C8A567EE18831850BB2C1_92B14DAA_28A59.png"
+  ]
+ };
  var photos=photoSets[sectionTemplate]||photoSets["admin_sections/admin_marketplace_overview.html"];
  var current=0,timer=null,reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- function show(next){var img=new Image();img.onload=function(){document.body.classList.remove("mu-slide-fade");document.body.style.setProperty("--mu-dashboard-slide",'url("'+photos[next]+'")');void document.body.offsetWidth;document.body.classList.add("mu-slide-fade");current=next;};img.src=photos[next];}
+ function show(next){
+   var img=new Image();
+   img.onload=function(){
+     document.body.classList.remove("mu-slide-fade");
+     document.body.style.setProperty("--mu-dashboard-slide",'url("'+photos[next]+'")');
+     void document.body.offsetWidth;
+     document.body.classList.add("mu-slide-fade");
+     current=next;
+   };
+   img.onerror=function(){current=next;};
+   img.src=photos[next];
+ }
  show(0);
- function start(){if(!reduced&&!timer)timer=setInterval(function(){show((current+1)%photos.length);},6000);}
+ function start(){if(!reduced&&!timer)timer=setInterval(function(){show((current+1)%photos.length);},6500);}
  function stop(){if(timer){clearInterval(timer);timer=null;}}
- document.addEventListener("visibilitychange",function(){document.hidden?stop():start();});start();
+ document.addEventListener("visibilitychange",function(){document.hidden?stop():start();});
+ start();
 })();
 </script>
 
