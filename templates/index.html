@@ -521,13 +521,13 @@
 
         <div class="category-grid">
             <button type="button" class="category category-filter active" data-category="all">
-                <img class="category-image" src="https://images.unsplash.com/photo- shopping?auto=format&fit=crop&w=900&q=85" alt="A selection of marketplace products" loading="lazy">
+                <img class="category-image" src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=900&q=85" alt="A selection of marketplace products" loading="lazy">
                 <h3>All Categories</h3>
             </button>
             {% for category_name, category_products in home_products|groupby('category_name') %}
                 {% set display_category = category_name or 'Other Products' %}
                 {% set category_key = display_category|lower %}
-                {% set category_image = 'https://images.unsplash.com/photo- shopping?auto=format&fit=crop&w=900&q=85' %}
+                {% set category_image = 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=900&q=85' %}
                 {% if 'beauty' in category_key or 'cosmetic' in category_key or 'skin' in category_key %}
                     {% set category_image = 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'fashion' in category_key or 'cloth' in category_key or 'shoe' in category_key or 'wear' in category_key %}
