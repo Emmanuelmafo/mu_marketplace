@@ -1403,67 +1403,19 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 </style>
 
-<style id="mu-dashboard-blue-action-buttons">
-/* Shared dashboard action style, inspired by the blue reservation controls. */
-:root{--mu-action-blue:#1677ee;--mu-action-blue-dark:#0863d5;--mu-action-glow:rgba(22,119,238,.22)}
-main .card a,
-main .dashboard-grid a,
-main .admin-section-nav a,
-main button:not(.icon-link):not(.dashboard-messages-link),
-main input[type="submit"],
-main .btn,
-main .button,
-main a.action-button,
-main .mark-paid-button,
-main .payout-form button,
-main .admin-tracking-form button,
-main .section a.button,
-main .section button,
-main .finance-section button {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  min-height:46px;
-  padding:12px 20px!important;
-  border:1px solid var(--mu-action-blue)!important;
-  border-radius:13px!important;
-  background:linear-gradient(135deg,#2186ff,var(--mu-action-blue))!important;
-  color:#fff!important;
-  font-weight:700!important;
-  font-size:14px;
-  line-height:1.25;
-  text-decoration:none!important;
-  box-shadow:0 5px 14px var(--mu-action-glow)!important;
-  cursor:pointer;
-  transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
-}
-main .card a,
-main .dashboard-grid a,
-main .admin-section-nav a{width:100%}
-main .card a:hover,
-main .dashboard-grid a:hover,
-main .admin-section-nav a:hover,
-main button:not(.icon-link):not(.dashboard-messages-link):hover,
-main input[type="submit"]:hover,
-main .btn:hover,
-main .button:hover,
-main a.action-button:hover,
-main .mark-paid-button:hover,
-main .payout-form button:hover,
-main .admin-tracking-form button:hover,
-main .section a.button:hover,
-main .section button:hover,
-main .finance-section button:hover{
-  background:linear-gradient(135deg,#086fe9,var(--mu-action-blue-dark))!important;
-  border-color:var(--mu-action-blue-dark)!important;
-  transform:translateY(-2px);
-  box-shadow:0 8px 19px var(--mu-action-glow)!important;
-}
-main button:active,main .card a:active,main .dashboard-grid a:active{transform:translateY(0) scale(.99)}
-@media(max-width:560px){
-  main .card a,main .dashboard-grid a,main .admin-section-nav a,
-  main button:not(.icon-link):not(.dashboard-messages-link),
-  main input[type="submit"]{min-height:44px;padding:11px 15px!important}
-}
+
+
+<style id="mu-admin-visual-action-cards">
+.admin-section-nav a{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:12px;min-height:205px!important;padding:13px!important;background:#101827!important;color:#fff!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:18px!important;box-shadow:0 12px 28px rgba(8,18,35,.2)!important}
+.admin-section-nav a:before{content:"";display:block;height:112px;flex:0 0 112px;border-radius:11px;background-size:cover;background-position:center}
+.admin-section-nav a:nth-child(1):before{background-image:url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85")}
+.admin-section-nav a:nth-child(2):before{background-image:url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85")}
+.admin-section-nav a:nth-child(3):before{background-image:url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85")}
+.admin-section-nav a:nth-child(4):before{background-image:url("https://images.unsplash.com/photo-1586880244406-556ebe35f282?auto=format&fit=crop&w=900&q=85")}
+.admin-section-nav a:nth-child(5):before{background-image:url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=900&q=85")}
+.admin-section-nav a:nth-child(6):before{background-image:url("https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=900&q=85")}
+.admin-section-nav a .admin-nav-icon{display:inline-flex;align-items:center;justify-content:center;width:35px;height:35px;flex:0 0 35px;border-radius:10px;background:rgba(22,119,238,.18);color:#76b8ff}
+.admin-section-nav a{color:#fff!important;font-weight:750}
+.admin-section-nav a:hover{transform:translateY(-3px);border-color:#398fff!important;box-shadow:0 16px 32px rgba(8,18,35,.28)!important}
+@media(max-width:520px){.admin-section-nav a{min-height:180px!important}.admin-section-nav a:before{height:96px;flex-basis:96px}}
 </style>
