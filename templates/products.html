@@ -13,4 +13,18 @@
 <div class="grid">{% for product in products %}<article class="product">
 {% if product.image %}<img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">{% else %}<div style="height:190px;background:#f0edff;display:grid;place-items:center">No image</div>{% endif %}
 <div class="info"><h3>{{ product.name }}</h3><p class="muted">{{ product.category_name or 'Other' }} · {{ product.stock }} available</p><p class="price">K{{ '%.2f'|format(product.price|float) }}</p><a class="buy" href="{{ url_for('product_page', product_id=product.id) }}">View product</a></div></article>{% else %}<p class="empty">No products found. Try another search.</p>{% endfor %}</div></main><script src="{{ url_for('static', filename='js/pull-to-refresh.js') }}" defer></script>
+<style id="mu-listed-product-card-design">
+.grid{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:20px}
+.product{display:flex;flex-direction:column;background:linear-gradient(145deg,#17243a,#0d1728);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;box-shadow:0 12px 28px rgba(8,18,35,.16);transition:transform .2s ease,box-shadow .2s ease}
+.product:hover{transform:translateY(-4px);box-shadow:0 17px 32px rgba(8,18,35,.22)}
+.product>img{display:block;width:100%;height:205px;object-fit:cover;background:#1b2b42}
+.product>.info{display:flex;flex:1;flex-direction:column;align-items:stretch;gap:8px;padding:16px}
+.product .info h3{color:#fff;font-size:17px;margin:0;line-height:1.35}
+.product .muted{color:#bdc9d9;line-height:1.45;font-size:13px;margin:0}
+.product .price{color:#fff;font-size:22px;margin:3px 0 8px}
+.product .buy{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:auto;padding:12px 16px;background:linear-gradient(110deg,#1685ff,#0863d5);color:#fff;border:1px solid #459aff;border-radius:12px;font-weight:750;box-shadow:0 6px 16px rgba(0,110,255,.25);transition:transform .18s ease,box-shadow .18s ease}
+.product .buy:after{content:"→";font-size:18px}
+.product .buy:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(0,110,255,.32)}
+@media(max-width:550px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product>img{height:145px}.product>.info{padding:12px}.product .info h3{font-size:15px}.product .price{font-size:19px}}
+</style>
 </body></html>
