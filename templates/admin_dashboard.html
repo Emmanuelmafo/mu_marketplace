@@ -1454,3 +1454,31 @@ document.addEventListener('DOMContentLoaded', function () {
 .admin-section-nav a:hover{transform:translateY(-3px);border-color:#398fff!important;box-shadow:0 16px 32px rgba(8,18,35,.28)!important}
 @media(max-width:520px){.admin-section-nav a{min-height:180px!important}.admin-section-nav a:before{height:96px;flex-basis:96px}}
 </style>
+
+<style id="mu-remove-photos-from-dashboard-buttons">
+/* Definitively remove the decorative photo blocks from every dashboard action card. */
+.dashboard-grid .card::before,
+.dashboard-grid .card:before,
+.admin-section-nav a::before,
+.admin-section-nav a:before {
+  content:none !important;
+  display:none !important;
+  background-image:none !important;
+  background:none !important;
+  height:0 !important;
+  min-height:0 !important;
+  flex:0 0 0 !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+.dashboard-grid .card {
+  background-image:none !important;
+  background-color:rgba(11,24,54,.97) !important;
+}
+.admin-section-nav a {
+  background-image:none !important;
+  background-color:rgba(11,24,54,.97) !important;
+  min-height:88px !important;
+  justify-content:center !important;
+}
+</style>
