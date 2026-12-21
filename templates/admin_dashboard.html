@@ -1402,3 +1402,68 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 }
 </style>
+
+<style id="mu-dashboard-blue-action-buttons">
+/* Shared dashboard action style, inspired by the blue reservation controls. */
+:root{--mu-action-blue:#1677ee;--mu-action-blue-dark:#0863d5;--mu-action-glow:rgba(22,119,238,.22)}
+main .card a,
+main .dashboard-grid a,
+main .admin-section-nav a,
+main button:not(.icon-link):not(.dashboard-messages-link),
+main input[type="submit"],
+main .btn,
+main .button,
+main a.action-button,
+main .mark-paid-button,
+main .payout-form button,
+main .admin-tracking-form button,
+main .section a.button,
+main .section button,
+main .finance-section button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:46px;
+  padding:12px 20px!important;
+  border:1px solid var(--mu-action-blue)!important;
+  border-radius:13px!important;
+  background:linear-gradient(135deg,#2186ff,var(--mu-action-blue))!important;
+  color:#fff!important;
+  font-weight:700!important;
+  font-size:14px;
+  line-height:1.25;
+  text-decoration:none!important;
+  box-shadow:0 5px 14px var(--mu-action-glow)!important;
+  cursor:pointer;
+  transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+main .card a,
+main .dashboard-grid a,
+main .admin-section-nav a{width:100%}
+main .card a:hover,
+main .dashboard-grid a:hover,
+main .admin-section-nav a:hover,
+main button:not(.icon-link):not(.dashboard-messages-link):hover,
+main input[type="submit"]:hover,
+main .btn:hover,
+main .button:hover,
+main a.action-button:hover,
+main .mark-paid-button:hover,
+main .payout-form button:hover,
+main .admin-tracking-form button:hover,
+main .section a.button:hover,
+main .section button:hover,
+main .finance-section button:hover{
+  background:linear-gradient(135deg,#086fe9,var(--mu-action-blue-dark))!important;
+  border-color:var(--mu-action-blue-dark)!important;
+  transform:translateY(-2px);
+  box-shadow:0 8px 19px var(--mu-action-glow)!important;
+}
+main button:active,main .card a:active,main .dashboard-grid a:active{transform:translateY(0) scale(.99)}
+@media(max-width:560px){
+  main .card a,main .dashboard-grid a,main .admin-section-nav a,
+  main button:not(.icon-link):not(.dashboard-messages-link),
+  main input[type="submit"]{min-height:44px;padding:11px 15px!important}
+}
+</style>
