@@ -1,2 +1,52 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marketplace Controls</title><style>body{font-family:Arial;background:#f4f5fb;color:#25223a;margin:0;padding:25px}.wrap{max-width:1100px;margin:auto}.card{background:white;padding:20px;border-radius:12px;margin:16px 0;overflow:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #eee}input,select{padding:9px;margin:4px;border:1px solid #ccc;border-radius:6px}button,a.btn{background:#2e05c2;color:white;padding:9px 13px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}.reject{background:#9d2635}small{color:#666}</style>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}"></head><body><main class="wrap"><a class="btn" href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a><h1>Seller & Product Approvals</h1><section class="card" style="border-left:5px solid #2e05c2"><h2>Marketplace availability</h2><p style="margin:10px 0">Current status: <strong style="color:{{ '#16803c' if marketplace_is_open else '#b42318' }}">{{ 'OPEN – visitors and customers can access the marketplace' if marketplace_is_open else 'CLOSED – only administrators can access the marketplace' }}</strong></p><form method="post"><input type="hidden" name="action" value="{{ 'close_marketplace' if marketplace_is_open else 'open_marketplace' }}"><button style="background:{{ '#b42318' if marketplace_is_open else '#16803c' }}">{{ 'Close Marketplace' if marketplace_is_open else 'Open Marketplace Again' }}</button></form><small>When closed, buyers and sellers cannot browse, register, log in or use marketplace features. Admin access remains available so you can reopen it.</small></section><section class="card"><h2>Pending seller verification</h2>{% for seller in sellers %}<form method="post" style="padding:12px;border-bottom:1px solid #eee"><strong>{{ seller.full_name }}</strong> · {{ seller.email }} · {{ seller.seller_verification_status }}<input type="hidden" name="target_id" value="{{ seller.id }}"><input name="note" placeholder="Optional note"><button name="action" value="verify_seller">Verify</button><button class="reject" name="action" value="reject_seller">Reject</button></form>{% else %}<p>No sellers awaiting verification.</p>{% endfor %}</section><section class="card"><h2>Products awaiting approval</h2>{% for product in products %}<form method="post" style="padding:12px;border-bottom:1px solid #eee"><strong>{{ product.name }}</strong> · K{{ '%.2f'|format(product.price) }} · Seller: {{ product.seller_name }}<input type="hidden" name="target_id" value="{{ product.id }}"><input name="note" placeholder="Optional moderation note"><button name="action" value="approve_product">Approve</button><button class="reject" name="action" value="reject_product">Reject</button></form>{% else %}<p>No products awaiting approval.</p>{% endfor %}</section><section class="card"><h2>Create promotion code</h2><form method="post"><input type="hidden" name="action" value="create_promotion"><input name="code" required maxlength="30" placeholder="Code e.g. MU10"><select name="discount_type"><option value="percent">Percentage</option><option value="fixed">Fixed amount (K)</option></select><input type="number" name="discount_value" min="0.01" step="0.01" required placeholder="Discount value"><input type="number" name="minimum_order" min="0" step="0.01" value="0" placeholder="Minimum order (K)"><input type="number" name="usage_limit" min="1" placeholder="Usage limit (optional)"><button>Create Code</button></form><h3>Existing codes</h3>{% for promo in promotions %}<form method="post" style="padding:8px;border-bottom:1px solid #eee"><strong>{{ promo.code }}</strong> · {{ promo.discount_value }} {{ promo.discount_type }} · Used {{ promo.used_count }}{% if promo.usage_limit %}/{{ promo.usage_limit }}{% endif %} · {{ 'Active' if promo.active else 'Inactive' }}<input type="hidden" name="action" value="toggle_promotion"><input type="hidden" name="target_id" value="{{ promo.id }}"><button>{{ 'Deactivate' if promo.active else 'Activate' }}</button></form>{% else %}<p>No promotion codes created.</p>{% endfor %}</section></main><script src="{{ url_for('static', filename='js/pull-to-refresh.js') }}" defer></script></body></html>
+
+<style id="mu-premium-page-polish">
+:root{--mu-ink:#14213d;--mu-muted:#64748b;--mu-blue:#1478ed;--mu-deep:#0c1d3b;--mu-border:#d9e4f2}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(50,124,235,.12),transparent 36%),linear-gradient(145deg,#eef3fb 0%,#f7f9fd 48%,#e9f0fa 100%)!important;background-attachment:fixed!important}
+main, .container, .wrap{position:relative}
+.container,.wrap{max-width:1120px}
+.form-card,.panel,.summary-card,.summary,.account-info,.sale-card,.tracking-card,.empty-state,.empty,.cart-item,.product-card,.section-card,.admin-section-content,.card,.form-section{
+ border:1px solid rgba(177,196,222,.72)!important;
+ border-radius:18px!important;
+ box-shadow:0 12px 30px rgba(18,42,78,.09),0 2px 8px rgba(18,42,78,.04)!important;
+}
+.form-card,.panel,.form-section{background:linear-gradient(150deg,#fff 0%,#f8fbff 100%)!important}
+.form-card,.panel{padding:clamp(20px,3vw,34px)!important}
+h1,h2,h3,.heading,.page-heading,.section-heading,.admin-page-title{letter-spacing:-.025em}
+h1,.heading,.page-heading,.admin-page-title{color:#10264a!important}
+h2,h3,.section-heading{color:#17345f}
+.subtitle,.muted,.section-description,.field-help,.hint{color:#64748b!important}
+label,.form-group label,.field label{display:block;color:#263b5b!important;font-weight:700!important;margin-bottom:8px}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{
+ width:100%;max-width:100%;min-height:48px;padding:12px 14px!important;
+ border:1px solid #d4dfed!important;border-radius:11px!important;
+ background:#fff!important;color:#152b4d!important;
+ box-shadow:inset 0 1px 2px rgba(18,42,78,.035)!important;
+ transition:border-color .18s ease,box-shadow .18s ease!important
+}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{
+ outline:none!important;border-color:#398cf0!important;
+ box-shadow:0 0 0 4px rgba(37,126,238,.13)!important
+}
+button,.btn,.button,.submit-product,.buy,.edit-button,.view-order-btn,.dashboard-link,.back-link,.back-btn,.actions a,.buttons a{
+ border-radius:11px!important;font-weight:750!important;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important
+}
+button:hover,.btn:hover,.button:hover,.submit-product:hover,.buy:hover,.edit-button:hover,.view-order-btn:hover,.actions a:hover,.buttons a:hover{
+ filter:brightness(1.06);transform:translateY(-1px)
+}
+button[type=submit],.btn-primary,.submit-product,.buy,.view-order-btn{
+ background:linear-gradient(110deg,#1685f8,#145fd0)!important;color:#fff!important;
+ border:1px solid #398cf0!important;box-shadow:0 8px 18px rgba(20,104,220,.2)!important
+}
+.form-group,.field{margin-bottom:19px}
+.form-row{gap:18px}
+.upload-area{border:2px dashed #9bbbe6!important;border-radius:15px!important;background:#f1f7ff!important}
+.flash,.product-message,.messages .message{border-radius:12px!important}
+.top-bar,.page-heading,.admin-page-top{margin-bottom:22px}
+.product-card,.sale-card,.cart-item,.summary-card,.tracking-card{background:linear-gradient(145deg,#fff,#f7faff)!important}
+.product-card:hover,.sale-card:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(18,42,78,.13)!important}
+.empty-state,.empty{background:linear-gradient(145deg,#fff,#f3f7fd)!important;padding:28px!important}
+@media(max-width:640px){.form-card,.panel{padding:19px!important;border-radius:15px!important}.form-row{grid-template-columns:1fr!important}.container,.wrap{padding-left:14px!important;padding-right:14px!important}}
+</style>
