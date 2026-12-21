@@ -953,6 +953,41 @@ document.addEventListener('DOMContentLoaded', function () {
  start();
 })();
 </script>
+
+<style id="mu-dashboard-action-panels">
+/* Photo-free, dark glass action panels inspired by the supplied reference. */
+.dashboard-grid > .card,
+.admin-section-nav > a {
+  position:relative !important; overflow:hidden !important; isolation:isolate;
+  background:linear-gradient(145deg,rgba(11,24,54,.97),rgba(16,38,78,.94)) !important;
+  color:#f7faff !important; border:1px solid rgba(125,170,235,.28) !important;
+  border-radius:18px !important;
+  box-shadow:0 12px 30px rgba(5,15,38,.20),inset 0 1px 0 rgba(255,255,255,.07) !important;
+  text-decoration:none !important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease !important;
+}
+.dashboard-grid > .card::before,.admin-section-nav > a::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 100% 0%,rgba(38,126,255,.22),transparent 48%);
+}
+.dashboard-grid > .card:hover,.admin-section-nav > a:hover {
+  transform:translateY(-3px) !important;border-color:rgba(76,160,255,.7) !important;
+  box-shadow:0 18px 36px rgba(5,15,38,.28),0 0 0 1px rgba(60,145,255,.12) !important;
+}
+.dashboard-grid > .card h3,.admin-section-nav > a {color:#fff !important;}
+.dashboard-grid > .card p {color:#c1cee2 !important;}
+.dashboard-grid > .card a {
+  display:inline-flex !important;align-items:center;justify-content:center;min-height:42px;
+  padding:11px 17px !important;border:1px solid rgba(91,167,255,.5) !important;
+  border-radius:10px !important;background:linear-gradient(135deg,#1685f8,#1762d7) !important;
+  color:#fff !important;box-shadow:0 7px 18px rgba(0,91,220,.25) !important;text-decoration:none !important;
+}
+.dashboard-grid > .card a:hover {background:linear-gradient(135deg,#3198ff,#2475ed) !important;}
+.admin-section-nav > a {min-height:88px;padding:18px !important;}
+.admin-section-nav > a .admin-nav-icon {color:#72baff !important;}
+.admin-section-nav > a .admin-nav-icon svg {stroke:currentColor !important;}
+@media(max-width:700px){.dashboard-grid > .card{padding:20px !important;}.admin-section-nav > a{min-height:74px;padding:15px !important;}}
+</style>
 </body>
 </html>
 
