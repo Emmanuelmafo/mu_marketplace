@@ -283,6 +283,29 @@ def delete_product(product_id, seller_id):
         if not product:
             return False, "Product not found or unauthorized."
 
+        # Keep products that appear in order history so existing orders,
+        # payments and seller records never lose their product reference.
+        has_order_history = connection.execute("""
+            SELECT 1
+            FROM order_items
+            WHERE product_id = ?
+            LIMIT 1
+        """, (product_id,)).fetchone()
+
+        if has_order_history:
+            connection.execute("""
+                UPDATE products
+                SET status = 'inactive',
+                    stock = 0
+                WHERE id = ?
+                  AND seller_id = ?
+            """, (product_id, seller_id))
+            connection.commit()
+            return True, (
+                "Product removed from active listings. Its existing order "
+                "history has been preserved."
+            )
+
         connection.execute("""
             DELETE FROM products
             WHERE id = ?
