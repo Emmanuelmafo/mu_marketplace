@@ -421,8 +421,7 @@ button::before,button::after,
 [role="button"]::before,[role="button"]::after,
 a.btn::before,a.btn::after,a.button::before,a.button::after,
 a[class*="btn"]::before,a[class*="btn"]::after,
-a[class*="button"]::before,a[class*="button"]::after,
-button svg, [role="button"] svg, a.btn svg, a.button svg {
+a[class*="button"]::before,a[class*="button"]::after {
   content:none!important; display:none!important; visibility:hidden!important;
 }
   content:none!important; display:none!important;
