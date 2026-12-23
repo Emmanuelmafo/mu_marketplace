@@ -591,13 +591,13 @@ header .logout {
 html,body{background:#f2f6f3!important;background-image:none!important}
 body::before,body::after{background-image:none!important}
 .welcome,.dashboard-welcome,.admin-welcome,.hero-banner,.campus-banner,.dashboard-banner{
- background:#104b36!important;background-image:none!important;color:#fff!important;
+ background-color:#104b36!important;color:#fff!important;
 }
-.welcome::before,.welcome::after,.dashboard-welcome::before,.dashboard-welcome::after,
-.admin-welcome::before,.admin-welcome::after,.hero-banner::before,.hero-banner::after,
-.campus-banner::before,.campus-banner::after,.dashboard-banner::before,.dashboard-banner::after{
- background-image:none!important;
-}
+.welcome{background-image:var(--mu-banner-photo)!important;background-size:cover!important;background-position:center 48%!important;background-repeat:no-repeat!important}
+.welcome::before{background:linear-gradient(90deg,rgba(5,25,18,.84),rgba(5,25,18,.36))!important}
+.dashboard-welcome::before,.dashboard-welcome::after,.admin-welcome::before,.admin-welcome::after,
+.hero-banner::before,.hero-banner::after,.campus-banner::before,.campus-banner::after,
+.dashboard-banner::before,.dashboard-banner::after{background-image:none!important}
 .dashboard-grid .card::before,.dashboard-grid .card::after,
 .admin-section-nav a::before,.admin-section-nav a::after{
  content:none!important;display:none!important;background-image:none!important;
@@ -1202,6 +1202,26 @@ document.addEventListener('DOMContentLoaded', function () {
 .admin-section-nav > a .admin-nav-icon svg {stroke:currentColor !important;}
 @media(max-width:700px){.dashboard-grid > .card{padding:20px !important;}.admin-section-nav > a{min-height:74px;padding:15px !important;}}
 </style>
+<script id="mu-seller-welcome-slideshow">
+(function(){
+ const images=[
+  "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=85",
+  "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1800&q=85",
+  "https://images.unsplash.com/photo-1586880244406-556ebe35f282?auto=format&fit=crop&w=1800&q=85",
+  "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85",
+  "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85"
+ ];
+ function init(){
+  const banner=document.querySelector(".welcome");
+  if(!banner)return;
+  let index=0;
+  const show=(n)=>banner.style.setProperty("--mu-banner-photo",'url("'+images[n]+'")');
+  show(index);
+  window.setInterval(()=>{index=(index+1)%images.length;show(index)},5500);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
 
