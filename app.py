@@ -2084,22 +2084,25 @@ def create_app():
 
         if success:
 
-            for image_path in set(image_paths):
+            # Archived products still belong to historical orders, so retain
+            # their images. Only remove image files after a physical deletion.
+            if message == "Product deleted successfully!":
+                for image_path in set(image_paths):
 
-                file_path = os.path.join(
-                    app.config["UPLOAD_FOLDER"],
-                    os.path.basename(image_path)
-                )
+                    file_path = os.path.join(
+                        app.config["UPLOAD_FOLDER"],
+                        os.path.basename(image_path)
+                    )
 
-                if os.path.exists(file_path):
-                    try:
-                        os.remove(file_path)
+                    if os.path.exists(file_path):
+                        try:
+                            os.remove(file_path)
 
-                    except OSError:
-                        current_app.logger.exception(
-                            "Could not delete product image: %s",
-                            file_path
-                        )
+                        except OSError:
+                            current_app.logger.exception(
+                                "Could not delete product image: %s",
+                                file_path
+                            )
 
             flash(message)
 
