@@ -608,6 +608,14 @@ body::before,body::after{background-image:none!important}
 .dashboard-grid .card h2,.dashboard-grid .card h3,.dashboard-grid .card p,
 .admin-section-nav a h2,.admin-section-nav a h3,.admin-section-nav a p{color:#fff!important}
 </style>
+<style id="mu-verified-seller-badge">
+.mu-verified-name{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mu-verified-badge{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;flex:0 0 21px;border-radius:50%;background:#1877f2;color:#fff;vertical-align:middle;box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.mu-verified-badge svg{display:block;width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.mu-verification-status{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:#eaf3ff;color:#1457a6;font-weight:750;font-size:13px}
+.mu-verification-status .mu-verified-badge{width:18px;height:18px;flex-basis:18px}
+.mu-verification-status .mu-verified-badge svg{width:12px;height:12px}
+</style>
 </head>
 
 <body>
@@ -667,7 +675,7 @@ body::before,body::after{background-image:none!important}
                 <div style="width:76px;height:76px;border-radius:50%;background:#eee9ff;display:flex;align-items:center;justify-content:center;font-size:30px;">👤</div>
             {% endif %}
             <div>
-                <h1>Welcome, {{ user_name }}!</h1>
+                <h1 class="mu-verified-name">Welcome, {{ user_name }}!{% if seller_profile and seller_profile.seller_verified %}<span class="mu-verified-badge" role="img" aria-label="Verified seller" title="Verified seller"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7.5"/></svg></span>{% endif %}</h1>
                 <p>Welcome to your seller dashboard.</p>
             </div>
         </section>
