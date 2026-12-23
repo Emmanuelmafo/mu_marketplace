@@ -132,6 +132,7 @@
     </style>
 
 <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+<style id="mu-no-photo-backgrounds-every-page">html,body{background:#f1f5f2!important;background-image:none!important;background-attachment:initial!important}body::before,body::after,html::before,html::after{content:none!important;display:none!important;background:none!important;background-image:none!important}body{position:relative!important;isolation:auto!important}button::before,button::after,a::before,a::after,[role="button"]::before,[role="button"]::after{content:none!important;display:none!important;background-image:none!important}</style>
 </head>
 
 <body>
@@ -292,6 +293,7 @@
 </script>
 
 <script src="{{ url_for('static', filename='js/pull-to-refresh.js') }}" defer></script>
+<script id="mu-remove-button-arrows">(function(){var re=/[→←➜➝⇒↗↘⟶⟵⇢⇠]/g;function one(e){if(!e||!e.matches||!e.matches('button,a,[role="button"],input[type="submit"],input[type="button"]'))return;if(e.tagName==="INPUT"){e.value=(e.value||"").replace(re,"").replace(/\s{2,}/g," ").trim();return;}var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(re,"").replace(/\s{2,}/g," ");e.querySelectorAll('[class*="arrow"],[class*="chevron"],[aria-label*="arrow" i]').forEach(function(x){x.remove();});}function clean(r){if(r.nodeType!==1)return;one(r);r.querySelectorAll('button,a,[role="button"],input[type="submit"],input[type="button"]').forEach(one);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){clean(document.body);});else clean(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(clean);});}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
 </body>
 </html>
 
