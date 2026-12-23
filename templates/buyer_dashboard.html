@@ -502,6 +502,68 @@ body::before,body::after{background-image:none!important}
 .welcome::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;background:linear-gradient(90deg,rgba(5,25,18,.82),rgba(5,25,18,.34))!important}
 .welcome h1,.welcome p{position:relative!important;z-index:1!important;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.22)!important}
 </style>
+<style id="mu-notifications-always-on-top">
+/* Keep the whole dashboard header above page content so the open menu
+   cannot be covered by the welcome banner or any dashboard card. */
+header{
+ position:relative!important;
+ z-index:30000!important;
+ isolation:isolate!important;
+}
+header .header-actions,header .admin-header-actions,header .top-tools{
+ position:relative!important;
+ z-index:30001!important;
+}
+header .notify-wrap{
+ position:relative!important;
+ z-index:30002!important;
+}
+header .notification-panel,
+header #notificationPanel{
+ position:fixed!important;
+ z-index:30010!important;
+ background:#fff!important;
+ color:#24372e!important;
+ opacity:1!important;
+ isolation:isolate!important;
+ box-shadow:0 18px 55px rgba(7,25,17,.32)!important;
+ border:1px solid #d7e5dc!important;
+}
+header .notification-panel.open,
+header #notificationPanel.open{display:block!important}
+header .notification-panel h3,
+header #notificationPanel h3{color:#124b35!important}
+header .notification-entry,
+header .notification-entry strong,
+header .notification-entry p,
+header .notification-entry small,
+header #notificationPanel *{position:relative;z-index:1}
+.welcome,.container,main,.dashboard-content{z-index:0}
+@media(max-width:700px){
+ header .notification-panel,
+ header #notificationPanel{
+  top:max(118px,calc(env(safe-area-inset-top) + 118px))!important;
+  right:12px!important;
+  left:auto!important;
+  width:min(420px,calc(100vw - 24px))!important;
+  max-width:calc(100vw - 24px)!important;
+  max-height:min(68vh,560px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+ }
+}
+@media(min-width:701px){
+ header .notification-panel,
+ header #notificationPanel{
+  top:90px!important;
+  right:24px!important;
+  width:min(420px,calc(100vw - 48px))!important;
+  max-height:min(70vh,620px)!important;
+  overflow-y:auto!important;
+ }
+}
+</style>
 </head>
 
 <body>
