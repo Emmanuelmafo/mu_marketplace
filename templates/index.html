@@ -1102,3 +1102,34 @@ document.addEventListener('DOMContentLoaded', function () {
 .category h3{color:#173b2d!important;font-weight:800!important;}
 @media(max-width:650px){.marketplace-sticky-header .brand-lockup h1,.marketplace-sticky-header .brand-lockup h2{color:#fff!important;font-size:clamp(19px,5vw,25px)!important}.home-notification-panel{top:max(90px,calc(env(safe-area-inset-top) + 90px))!important;}}
 </style>
+
+<style id="mu-compact-mobile-hamburger-menu">
+@media(max-width:650px){
+  .marketplace-sticky-header .mobile-header-menu,
+  .mobile-header-menu.open{
+    width:min(245px,calc(100vw - 32px))!important;
+    max-width:245px!important;
+    right:8px!important;
+    left:auto!important;
+    top:calc(100% + 6px)!important;
+    max-height:60vh!important;
+    padding:10px!important;
+    gap:8px!important;
+    border-radius:15px!important;
+    box-shadow:0 12px 28px rgba(0,0,0,.2)!important;
+  }
+  .mobile-header-menu .get-app-button{
+    min-height:52px!important;
+    padding:10px 12px!important;
+    border-radius:12px!important;
+    font-size:14px!important;
+  }
+  .mobile-header-menu nav{gap:0!important;}
+  .mobile-header-menu nav a{
+    min-height:42px!important;
+    padding:8px 10px!important;
+    font-size:13px!important;
+    line-height:1.25!important;
+  }
+}
+</style>
