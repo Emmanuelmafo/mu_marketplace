@@ -424,8 +424,6 @@ a[class*="btn"]::before,a[class*="btn"]::after,
 a[class*="button"]::before,a[class*="button"]::after {
   content:none!important; display:none!important; visibility:hidden!important;
 }
-  content:none!important; display:none!important;
-}
 </style>
 <script id="mu-global-button-arrow-cleanup">
 (function(){
