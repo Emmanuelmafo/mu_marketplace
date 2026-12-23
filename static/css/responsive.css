@@ -179,3 +179,7 @@ a.button::after{
   content:none!important;
   display:none!important;
 }
+
+/* Global rule: never show slideshow/photo backgrounds behind page content. */
+html,body{background-color:#f1f5f2!important;background-image:none!important}
+body::before,body::after,html::before,html::after{content:none!important;display:none!important;background-image:none!important}
