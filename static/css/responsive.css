@@ -157,3 +157,25 @@ img, video { object-fit:contain; }
     margin-right:auto;
   }
 }
+/* MU Marketplace: keep every page clean, with no full-page photo backgrounds. */
+html,body{
+  background-color:#f2f6f3!important;
+  background-image:none!important;
+  background-attachment:initial!important;
+}
+body::before,body::after,html::before,html::after{
+  content:none!important;
+  display:none!important;
+  background-image:none!important;
+}
+/* Remove decorative arrow glyphs added to button links by older styles. */
+button::after,
+.btn::after,
+.button::after,
+.dashboard-grid .card a::after,
+.product-actions a::after,
+button a::after,
+a.button::after{
+  content:none!important;
+  display:none!important;
+}
