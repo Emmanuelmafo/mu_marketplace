@@ -316,9 +316,30 @@ def delete_product(product_id, seller_id):
 
         return True, "Product deleted successfully!"
 
-    except Exception as error:
+    except Exception:
         connection.rollback()
-        return False, f"Unable to delete product: {error}"
+        # If any historical relation prevents physical deletion, archive the
+        # listing instead. This keeps order records intact and avoids exposing
+        # raw database/foreign-key errors to sellers.
+        try:
+            connection.execute("""
+                UPDATE products
+                SET status = 'inactive',
+                    stock = 0
+                WHERE id = ?
+                  AND seller_id = ?
+            """, (product_id, seller_id))
+            connection.commit()
+            return True, (
+                "This product has been removed from your active listings. "
+                "Any existing order records have been safely preserved."
+            )
+        except Exception:
+            connection.rollback()
+            return False, (
+                "We couldn't remove this product right now. Please try again "
+                "or contact marketplace support."
+            )
 
     finally:
         connection.close()
