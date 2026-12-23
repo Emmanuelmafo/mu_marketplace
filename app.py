@@ -406,13 +406,25 @@ def create_app():
         if response.mimetype == "text/html" and not response.direct_passthrough:
             try:
                 html = response.get_data(as_text=True)
+                # Remove literal arrow glyphs and common HTML encodings from
+                # rendered page markup. This covers labels authored directly
+                # in templates, not only CSS pseudo-elements.
+                for arrow in (
+                    "→", "➜", "➞", "➝", "⟶", "⇒", "⟹", "➤", "➔", "➙", "↗", "↠",
+                    "&rarr;", "&rightarrow;", "&#8594;", "&#x2192;",
+                    "&#10132;", "&#x279C;", "&#10140;", "&#x27A4;"
+                ):
+                    html = html.replace(arrow, "")
                 cleanup = r"""
 <style id="mu-global-no-button-arrows">
 button::before,button::after,
 [role="button"]::before,[role="button"]::after,
 a.btn::before,a.btn::after,a.button::before,a.button::after,
 a[class*="btn"]::before,a[class*="btn"]::after,
-a[class*="button"]::before,a[class*="button"]::after {
+a[class*="button"]::before,a[class*="button"]::after,
+button svg, [role="button"] svg, a.btn svg, a.button svg {
+  content:none!important; display:none!important; visibility:hidden!important;
+}
   content:none!important; display:none!important;
 }
 </style>
