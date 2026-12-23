@@ -954,6 +954,11 @@ body::before,body::after{background-image:none!important}
 .dashboard-grid .card h2,.dashboard-grid .card h3,.dashboard-grid .card p,
 .admin-section-nav a h2,.admin-section-nav a h3,.admin-section-nav a p{color:#fff!important}
 </style>
+<style id="mu-admin-commerce-slideshow-style">
+.welcome{background-color:#104b36!important;background-image:var(--mu-banner-photo)!important;background-size:cover!important;background-position:center 48%!important;background-repeat:no-repeat!important}
+.welcome::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;background:linear-gradient(90deg,rgba(5,25,18,.86),rgba(5,25,18,.38))!important}
+.welcome h1,.welcome p{position:relative;z-index:1;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.22)}
+</style>
 </head>
 
 <body>
@@ -1386,6 +1391,26 @@ document.addEventListener('DOMContentLoaded', function () {
 .admin-section-nav > a .admin-nav-icon svg {stroke:currentColor !important;}
 @media(max-width:700px){.dashboard-grid > .card{padding:20px !important;}.admin-section-nav > a{min-height:74px;padding:15px !important;}}
 </style>
+<script id="mu-admin-commerce-slideshow">
+(function(){
+ const images=[
+    "https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=85",
+    "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=85",
+    "https://images.unsplash.com/photo-1586880244406-556ebe35f282?auto=format&fit=crop&w=1800&q=85",
+    "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1800&q=85",
+    "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1800&q=85"
+ ];
+ function init(){
+  const banner=document.querySelector(".welcome");
+  if(!banner)return;
+  let index=0;
+  const show=n=>banner.style.setProperty("--mu-banner-photo",'url("'+images[n]+'")');
+  show(index);
+  window.setInterval(()=>{index=(index+1)%images.length;show(index)},6000);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script>
 </body>
 </html> id="admin-login-management"
 
