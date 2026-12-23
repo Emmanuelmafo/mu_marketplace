@@ -2553,7 +2553,7 @@ a[class*="button"]::before,a[class*="button"]::after {
                     db.execute("INSERT INTO notifications(audience_role,title,message) VALUES('admin','Seller verification requested',?)", (f"Seller account #{session['user_id']} submitted verification details.",))
                     db.commit(); flash("Verification request sent to the admin.")
                     return redirect(url_for("seller_dashboard"))
-            user=db.execute("SELECT seller_verified,seller_verification_status FROM users WHERE id=?", (session["user_id"],)).fetchone()
+            user=db.execute("SELECT full_name,seller_verified,seller_verification_status FROM users WHERE id=?", (session["user_id"],)).fetchone()
             return render_template("seller_verification.html", user=user)
         finally: db.close()
 
