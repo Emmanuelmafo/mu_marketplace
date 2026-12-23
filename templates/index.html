@@ -528,22 +528,26 @@
                 {% set display_category = category_name or 'Other Products' %}
                 {% set category_key = display_category|lower %}
                 {% set category_image = 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=900&q=85' %}
-                {% if 'beauty' in category_key or 'cosmetic' in category_key or 'skin' in category_key %}
-                    {% set category_image = 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85' %}
-                {% elif 'fashion' in category_key or 'cloth' in category_key or 'shoe' in category_key or 'wear' in category_key %}
+                {% if 'cloth' in category_key or 'clothing' in category_key or 'fashion' in category_key or 'apparel' in category_key or 'wear' in category_key %}
                     {% set category_image = 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85' %}
-                {% elif 'electronic' in category_key or 'phone' in category_key or 'computer' in category_key or 'tech' in category_key %}
+                {% elif 'shoe' in category_key or 'footwear' in category_key %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85' %}
+                {% elif 'electronic' in category_key or 'phone' in category_key or 'computer' in category_key or 'laptop' in category_key or 'tech' in category_key %}
                     {% set category_image = 'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'book' in category_key or 'stationery' in category_key or 'education' in category_key %}
                     {% set category_image = 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85' %}
-                {% elif 'home' in category_key or 'furniture' in category_key or 'decor' in category_key %}
+                {% elif 'home' in category_key or 'furniture' in category_key or 'decor' in category_key or 'kitchen' in category_key %}
                     {% set category_image = 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'sport' in category_key or 'fitness' in category_key or 'gym' in category_key %}
                     {% set category_image = 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'grocery' in category_key or 'food' in category_key or 'drink' in category_key %}
                     {% set category_image = 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85' %}
+                {% elif 'beauty' in category_key or 'cosmetic' in category_key or 'skin' in category_key or 'personal care' in category_key %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'accessor' in category_key or 'jewel' in category_key or 'watch' in category_key %}
                     {% set category_image = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85' %}
+                {% elif 'bag' in category_key or 'backpack' in category_key %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85' %}
                 {% endif %}
                 <button type="button" class="category category-filter" data-category="{{ display_category }}">
                     <img class="category-image" src="{{ category_image }}" alt="{{ display_category }} category photo" loading="lazy">
