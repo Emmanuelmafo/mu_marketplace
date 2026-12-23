@@ -497,6 +497,11 @@ body::before,body::after{background-image:none!important}
 .welcome::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;background:linear-gradient(90deg,rgba(5,25,18,.86),rgba(5,25,18,.38))!important}
 .welcome h1,.welcome p{position:relative;z-index:1;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.22)}
 </style>
+<style id="mu-buyer-commerce-only-slideshow-style">
+.welcome{position:relative!important;isolation:isolate!important;overflow:hidden!important;background-color:#104b36!important;background-image:var(--mu-banner-photo)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
+.welcome::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;background:linear-gradient(90deg,rgba(5,25,18,.82),rgba(5,25,18,.34))!important}
+.welcome h1,.welcome p{position:relative!important;z-index:1!important;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.22)!important}
+</style>
 </head>
 
 <body>
@@ -999,6 +1004,27 @@ document.addEventListener('DOMContentLoaded', function () {
     "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=85",
     "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1800&q=85",
     "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1800&q=85"
+ ];
+ function init(){
+  const banner=document.querySelector(".welcome");
+  if(!banner)return;
+  let index=0;
+  const show=n=>banner.style.setProperty("--mu-banner-photo",'url("'+images[n]+'")');
+  show(index);
+  window.setInterval(()=>{index=(index+1)%images.length;show(index)},6000);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script>
+<script id="mu-buyer-commerce-only-slideshow">
+(function(){
+ const images=[
+    "https://fulton365.com/cdn/shop/articles/Online_store_open_yours_2.png?v=1742087494",
+    "https://crawlapps.com/cdn/shop/articles/What_Is_Ecommerce__A_Complete_Guide_d42bf1f4-dd00-4b60-af6f-f724ac0bc8ad.png?v=1776761315&width=1408",
+    "https://aieditortools.s3.eu-north-1.amazonaws.com/images/685d5807-5885-4086-8e3f-33e61d025e4b.webp",
+    "https://cdn.moyduz.com/images/blog/trendyol-da-satis-icin-sirket-gerekli-mi-hero.jpg",
+    "https://miro.medium.com/v2/0%2A0VlslvjfJUC-rOJy.png",
+    "https://cdn.prod.website-files.com/65b168fdbcf7aad04ab75b80/673b6957c4c4fda7233c27fc_How%20Much%20Does%20Amazon%20Take%20on%20Amazon.webp"
  ];
  function init(){
   const banner=document.querySelector(".welcome");
