@@ -118,6 +118,7 @@ def get_seller_products(seller_id):
             LEFT JOIN categories
                 ON products.category_id = categories.id
             WHERE products.seller_id = ?
+              AND LOWER(COALESCE(products.status, 'active')) != 'inactive'
             ORDER BY products.created_at DESC
         """, (seller_id,)).fetchall()
 
