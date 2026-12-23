@@ -400,6 +400,63 @@ def create_app():
             response.headers["X-Robots-Tag"] = "index, follow"
         return response
 
+    @app.after_request
+    def remove_arrows_from_all_buttons(response):
+        """Remove arrow glyphs/decorations from buttons across every rendered page."""
+        if response.mimetype == "text/html" and not response.direct_passthrough:
+            try:
+                html = response.get_data(as_text=True)
+                cleanup = r"""
+<style id="mu-global-no-button-arrows">
+button::before,button::after,
+[role="button"]::before,[role="button"]::after,
+a.btn::before,a.btn::after,a.button::before,a.button::after,
+a[class*="btn"]::before,a[class*="btn"]::after,
+a[class*="button"]::before,a[class*="button"]::after {
+  content:none!important; display:none!important;
+}
+</style>
+<script id="mu-global-button-arrow-cleanup">
+(function(){
+  const selector='button,[role="button"],a.btn,a.button,a[class*="btn"],a[class*="button"]';
+  const arrowPattern=/[→➜➞➝⟶⇒⟹➤➔➙↗↠]/g;
+  function clean(root){
+    if(!root || !root.querySelectorAll) return;
+    const nodes=[];
+    if(root.matches && root.matches(selector)) nodes.push(root);
+    root.querySelectorAll(selector).forEach(el=>nodes.push(el));
+    nodes.forEach(el=>{
+      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+      const texts=[];
+      while(walker.nextNode()) texts.push(walker.currentNode);
+      texts.forEach(node=>{
+        if(arrowPattern.test(node.nodeValue)){
+          arrowPattern.lastIndex=0;
+          node.nodeValue=node.nodeValue.replace(/[ \\t]*[→➜➞➝⟶⇒⟹➤➔➙↗↠]+[ \\t]*/g,' ').replace(/\\s{2,}/g,' ');
+        }
+        arrowPattern.lastIndex=0;
+      });
+    });
+  }
+  function start(){
+    clean(document);
+    new MutationObserver(records=>records.forEach(record=>{
+      record.addedNodes.forEach(node=>{if(node.nodeType===1) clean(node);});
+      if(record.type==='characterData' && record.target.parentElement) clean(record.target.parentElement);
+    })).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
+</script>
+"""
+                if "</body>" in html:
+                    html = html.replace("</body>", cleanup + "</body>", 1)
+                    response.set_data(html)
+            except Exception:
+                pass
+        return response
+
     # Public discovery endpoints: allow search engines to crawl the storefront.
     @app.route("/robots.txt")
     def robots_txt():
