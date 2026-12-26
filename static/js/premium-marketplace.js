@@ -25,7 +25,7 @@
       "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1500&q=85"
     ];
     var buyer=[
-      "https://images.unsplash.com/photo-155674 all?auto=format&fit=crop&w=1500&q=85".replace("155674 all","1556742049-0cfed4f6a45d"),
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1500&q=85",
       "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1500&q=85",
       "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1500&q=85",
       "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1500&q=85"
@@ -40,7 +40,7 @@
     var index=0;
     function show(i){
       var image=new Image();
-      image.onload=function(){banner.style.backgroundImage='linear-gradient(90deg,rgba(7,27,20,.86),rgba(7,27,20,.48)),url("'+photos[i]+'")';};
+      image.onload=function(){banner.style.setProperty("background-image",'linear-gradient(90deg,rgba(7,27,20,.86),rgba(7,27,20,.48)),url("'+photos[i]+'")',"important");};
       image.src=photos[i];
     }
     show(0);
