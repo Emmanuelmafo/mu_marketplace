@@ -528,7 +528,7 @@
 
         <div class="category-grid">
             <button type="button" class="category category-filter active" data-category="all">
-                <img class="category-image" src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=85" alt="A selection of marketplace products" loading="lazy">
+                <img class="category-image" src="{{ url_for('static', filename='images/categories/all.webp') }}" alt="A selection of marketplace products" loading="lazy" decoding="async">
                 <h3>All Categories</h3>
             </button>
             {% for category_name, category_products in home_products|groupby('category_name') %}
@@ -1019,29 +1019,43 @@ document.addEventListener('DOMContentLoaded', function () {
 (function(){
   var hero=document.querySelector(".hero");
   if(!hero)return;
+  // Use same-origin, locally hosted images so a slow third-party image host
+  // cannot keep the homepage waiting or leave the hero slideshow stalled.
   var photos=[
-    "https://crawlapps.com/cdn/shop/articles/What_Is_Ecommerce__A_Complete_Guide_d42bf1f4-dd00-4b60-af6f-f724ac0bc8ad.png?v=1776761315&width=1408",
-    "https://fulton365.com/cdn/shop/articles/Online_store_open_yours_2.png?v=1742087494",
-    "https://cdn.moyduz.com/images/blog/trendyol-da-satis-icin-sirket-gerekli-mi-hero.jpg",
-    "https://miro.medium.com/v2/0%2A0VlslvjfJUC-rOJy.png",
-    "https://aieditortools.s3.eu-north-1.amazonaws.com/images/685d5807-5885-4086-8e3f-33e61d025e4b.webp",
-    "https://cdn.prod.website-files.com/65b168fdbcf7aad04ab75b80/673b6957c4c4fda7233c27fc_How%20Much%20Does%20Amazon%20Take%20on%20Amazon.webp"
-  ];  var index=0, timer=null, reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function showNext(){
-    var next=(index+1)%photos.length;
+    "{{ url_for('static', filename='images/categories/all.webp') }}",
+    "{{ url_for('static', filename='images/categories/books.webp') }}",
+    "{{ url_for('static', filename='images/categories/electronics.webp') }}",
+    "{{ url_for('static', filename='images/categories/fashion.webp') }}",
+    "{{ url_for('static', filename='images/categories/home.webp') }}",
+    "{{ url_for('static', filename='images/categories/sports.webp') }}"
+  ];
+  var index=0,timer=null;
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(i){
     var image=new Image();
     image.onload=function(){
-      hero.style.setProperty("--mu-slide-image",'url("'+photos[next]+'")');
-      index=next;
+      hero.style.setProperty("--mu-slide-image",'url("'+photos[i]+'")');
     };
-    image.src=photos[next];
+    image.onerror=function(){
+      // Keep the existing hero background if an optional image is unavailable.
+    };
+    image.src=photos[i];
   }
-  var first=new Image();
-  first.onload=function(){hero.style.setProperty("--mu-slide-image",'url("'+photos[0]+'")');};
-  first.src=photos[0];
-  function start(){if(!reduced&&!timer)timer=window.setInterval(showNext,6500);}
-  function stop(){if(timer){window.clearInterval(timer);timer=null;}}
-  document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else start();});
+  show(0);
+  function start(){
+    if(!reduced&&!timer){
+      timer=window.setInterval(function(){
+        index=(index+1)%photos.length;
+        show(index);
+      },6500);
+    }
+  }
+  function stop(){
+    if(timer){window.clearInterval(timer);timer=null;}
+  }
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden)stop();else start();
+  });
   start();
 })();
 </script>
