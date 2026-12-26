@@ -11,7 +11,31 @@
     });
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",clean,{once:true});else clean();
-  new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+  // Process only changed/added controls. A full-page scan for every DOM mutation
+  // can repeatedly walk a large marketplace page and freeze slower browsers.
+  function cleanOne(el){
+    if(!el || el.nodeType!==1)return;
+    if(el.matches('button,a.btn,a.button,a[class*="button"],input[type="submit"],[role="button"]'))cleanElement(el);
+    el.querySelectorAll('button,a.btn,a.button,a[class*="button"],input[type="submit"],[role="button"]').forEach(cleanElement);
+  }
+  function cleanElement(el){
+    if(el.tagName==="INPUT")return;
+    var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[],node;
+    while((node=walker.nextNode()))nodes.push(node);
+    nodes.forEach(function(textNode){textNode.nodeValue=textNode.nodeValue.replace(arrowPattern,"").replace(/\\s{2,}/g," ");});
+    if(!el.getAttribute("aria-label"))el.setAttribute("aria-label",el.textContent.trim());
+  }
+  new MutationObserver(function(mutations){
+    mutations.forEach(function(mutation){
+      if(mutation.type==="childList"){
+        mutation.addedNodes.forEach(function(node){cleanOne(node);});
+      }else if(mutation.type==="characterData"){
+        var parent=mutation.target.parentElement;
+        var control=parent&&parent.closest('button,a.btn,a.button,a[class*="button"],input[type="submit"],[role="button"]');
+        if(control)cleanElement(control);
+      }
+    });
+  }).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 
   function startDashboardSlideshow(){
     var path=location.pathname.toLowerCase();
