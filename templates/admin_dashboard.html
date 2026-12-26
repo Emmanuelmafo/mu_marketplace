@@ -914,20 +914,7 @@ header .logout {
   header .icon-link { width:30px !important;height:30px !important; }
 }
 </style>
-<style id="mu-photo-admin-banner">
-.welcome {
-  position:relative; isolation:isolate; overflow:hidden;
-  min-height:190px; display:flex; flex-direction:column; justify-content:center;
-  padding:30px clamp(20px,4vw,42px); margin:0 0 26px;
-  border-radius:18px; color:#fff;
-  background:#123c2c var(--mu-banner-photo) center 48%/cover no-repeat; transition:background-image .8s ease;
-  box-shadow:0 12px 28px rgba(10,35,25,.14);
-}
-.welcome::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,25,18,.88),rgba(5,25,18,.42))}
-.welcome h1,.welcome p{color:#fff !important;text-shadow:0 1px 8px rgba(0,0,0,.2)}
-.welcome h1{font-size:clamp(25px,3vw,36px);margin-bottom:8px}
-.welcome p{line-height:1.5}
-</style>
+
 
 
 
@@ -944,26 +931,15 @@ body::before,body::after{background-image:none!important}
 .campus-banner::before,.campus-banner::after,.dashboard-banner::before,.dashboard-banner::after{
  background-image:none!important;
 }
-.dashboard-grid .card::before,.dashboard-grid .card::after,
-.admin-section-nav a::before,.admin-section-nav a::after{
- content:none!important;display:none!important;background-image:none!important;
-}
+
 .dashboard-grid .card,.admin-section-nav a{
  background:#152344!important;background-image:none!important;color:#fff!important;
 }
 .dashboard-grid .card h2,.dashboard-grid .card h3,.dashboard-grid .card p,
 .admin-section-nav a h2,.admin-section-nav a h3,.admin-section-nav a p{color:#fff!important}
 </style>
-<style id="mu-admin-commerce-slideshow-style">
-.welcome{background-color:#104b36!important;background-image:var(--mu-banner-photo)!important;background-size:cover!important;background-position:center 48%!important;background-repeat:no-repeat!important}
-.welcome::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;background:linear-gradient(90deg,rgba(5,25,18,.86),rgba(5,25,18,.38))!important}
-.welcome h1,.welcome p{position:relative;z-index:1;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.22)}
-</style>
-<style id="mu-admin-commerce-only-slideshow-style">
-.welcome{position:relative!important;isolation:isolate!important;overflow:hidden!important;background-color:#104b36!important;background-image:var(--mu-banner-photo)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
-.welcome::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;background:linear-gradient(90deg,rgba(5,25,18,.82),rgba(5,25,18,.34))!important}
-.welcome h1,.welcome p{position:relative!important;z-index:1!important;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.22)!important}
-</style>
+
+
 <style id="mu-notifications-always-on-top">
 /* Keep the whole dashboard header above page content so the open menu
    cannot be covered by the welcome banner or any dashboard card. */
@@ -1031,6 +1007,13 @@ html,body{background:#f1f5f2!important;background-image:none!important;backgroun
 body::before,body::after,html::before,html::after{content:none!important;display:none!important;background:none!important;background-image:none!important}
 body{position:relative!important;isolation:auto!important}
 button::before,button::after,a::before,a::after,[role="button"]::before,[role="button"]::after{content:none!important;display:none!important;background-image:none!important}
+</style>
+<style id="mu-final-no-dashboard-photos-or-arrows">
+.welcome,.dashboard-welcome,.admin-welcome,.hero-banner,.campus-banner,.dashboard-banner{background:#104b36!important;background-image:none!important}
+.welcome::before,.welcome::after,.dashboard-welcome::before,.dashboard-welcome::after,.admin-welcome::before,.admin-welcome::after,.hero-banner::before,.hero-banner::after,.campus-banner::before,.campus-banner::after,.dashboard-banner::before,.dashboard-banner::after{content:none!important;display:none!important;background:none!important;background-image:none!important}
+.dashboard-grid .card::before,.dashboard-grid .card::after,.dashboard-grid .card:before,.dashboard-grid .card:after,.admin-section-nav a::before,.admin-section-nav a::after{content:none!important;display:none!important;background:none!important;background-image:none!important}
+.dashboard-grid .card,.admin-section-nav a{background-image:none!important}
+.dashboard-grid .card a::after,.dashboard-grid .card a::before{content:none!important;display:none!important}
 </style>
 </head>
 
@@ -1464,47 +1447,8 @@ document.addEventListener('DOMContentLoaded', function () {
 .admin-section-nav > a .admin-nav-icon svg {stroke:currentColor !important;}
 @media(max-width:700px){.dashboard-grid > .card{padding:20px !important;}.admin-section-nav > a{min-height:74px;padding:15px !important;}}
 </style>
-<script id="mu-admin-commerce-slideshow">
-(function(){
- const images=[
-    "https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=85",
-    "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=85",
-    "https://images.unsplash.com/photo-1586880244406-556ebe35f282?auto=format&fit=crop&w=1800&q=85",
-    "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1800&q=85",
-    "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1800&q=85"
- ];
- function init(){
-  const banner=document.querySelector(".welcome");
-  if(!banner)return;
-  let index=0;
-  const show=n=>banner.style.setProperty("--mu-banner-photo",'url("'+images[n]+'")');
-  show(index);
-  window.setInterval(()=>{index=(index+1)%images.length;show(index)},6000);
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
-})();
-</script>
-<script id="mu-admin-commerce-only-slideshow">
-(function(){
- const images=[
-    "https://cdn.prod.website-files.com/65b168fdbcf7aad04ab75b80/673b6957c4c4fda7233c27fc_How%20Much%20Does%20Amazon%20Take%20on%20Amazon.webp",
-    "https://aieditortools.s3.eu-north-1.amazonaws.com/images/685d5807-5885-4086-8e3f-33e61d025e4b.webp",
-    "https://cdn.moyduz.com/images/blog/trendyol-da-satis-icin-sirket-gerekli-mi-hero.jpg",
-    "https://crawlapps.com/cdn/shop/articles/What_Is_Ecommerce__A_Complete_Guide_d42bf1f4-dd00-4b60-af6f-f724ac0bc8ad.png?v=1776761315&width=1408",
-    "https://miro.medium.com/v2/0%2A0VlslvjfJUC-rOJy.png",
-    "https://fulton365.com/cdn/shop/articles/Online_store_open_yours_2.png?v=1742087494"
- ];
- function init(){
-  const banner=document.querySelector(".welcome");
-  if(!banner)return;
-  let index=0;
-  const show=n=>banner.style.setProperty("--mu-banner-photo",'url("'+images[n]+'")');
-  show(index);
-  window.setInterval(()=>{index=(index+1)%images.length;show(index)},6000);
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
-})();
-</script>
+
+
 <script id="mu-remove-button-arrows">(function(){var re=/[→←➜➝⇒↗↘⟶⟵⇢⇠]/g;function clean(root){root.querySelectorAll('button,a,[role="button"],input[type="submit"],input[type="button"]').forEach(function(el){if(el.tagName==="INPUT"){el.value=(el.value||"").replace(re,"").replace(/\s{2,}/g," ").trim();return;}var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(re,"").replace(/\s{2,}/g," ");el.querySelectorAll('[class*="arrow"],[class*="chevron"],[aria-label*="arrow" i]').forEach(function(icon){icon.remove();});});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){clean(document);});else clean(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('button,a,[role="button"],input[type="submit"],input[type="button"]')){var wrap=document.createElement("div");wrap.appendChild(n.cloneNode(true));clean(wrap);n.replaceWith(wrap.firstChild);}else clean(n);}});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
 </body>
 </html> id="admin-login-management"
@@ -1561,12 +1505,12 @@ document.addEventListener('DOMContentLoaded', function () {
 <style id="mu-admin-visual-action-cards">
 .admin-section-nav a{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:12px;min-height:205px!important;padding:13px!important;background:#101827!important;color:#fff!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:18px!important;box-shadow:0 12px 28px rgba(8,18,35,.2)!important}
 .admin-section-nav a:before{content:"";display:block;height:112px;flex:0 0 112px;border-radius:11px;background-size:cover;background-position:center}
-.admin-section-nav a:nth-child(1):before{background-image:url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85")}
-.admin-section-nav a:nth-child(2):before{background-image:url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85")}
-.admin-section-nav a:nth-child(3):before{background-image:url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85")}
-.admin-section-nav a:nth-child(4):before{background-image:url("https://images.unsplash.com/photo-1586880244406-556ebe35f282?auto=format&fit=crop&w=900&q=85")}
-.admin-section-nav a:nth-child(5):before{background-image:url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=900&q=85")}
-.admin-section-nav a:nth-child(6):before{background-image:url("https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=900&q=85")}
+
+
+
+
+
+
 .admin-section-nav a .admin-nav-icon{display:inline-flex;align-items:center;justify-content:center;width:35px;height:35px;flex:0 0 35px;border-radius:10px;background:rgba(22,119,238,.18);color:#76b8ff}
 .admin-section-nav a{color:#fff!important;font-weight:750}
 .admin-section-nav a:hover{transform:translateY(-3px);border-color:#398fff!important;box-shadow:0 16px 32px rgba(8,18,35,.28)!important}
@@ -1575,20 +1519,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <style id="mu-remove-photos-from-dashboard-buttons">
 /* Definitively remove the decorative photo blocks from every dashboard action card. */
-.dashboard-grid .card::before,
-.dashboard-grid .card:before,
-.admin-section-nav a::before,
-.admin-section-nav a:before {
-  content:none !important;
-  display:none !important;
-  background-image:none !important;
-  background:none !important;
-  height:0 !important;
-  min-height:0 !important;
-  flex:0 0 0 !important;
-  padding:0 !important;
-  margin:0 !important;
-}
+
 .dashboard-grid .card {
   background-image:none !important;
   background-color:rgba(11,24,54,.97) !important;
