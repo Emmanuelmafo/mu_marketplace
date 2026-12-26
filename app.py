@@ -268,7 +268,20 @@ def create_app():
         with database_lock:
             if database_ready:
                 return
-            init_db()
+            schema_check = get_db_connection()
+            try:
+                schema_marker = schema_check.execute(
+                    "SELECT version FROM marketplace_schema_meta WHERE version=1"
+                ).fetchone()
+                schema_ready = schema_marker is not None
+            except Exception:
+                schema_check.rollback()
+                schema_ready = False
+            finally:
+                schema_check.close()
+
+            if not schema_ready:
+                init_db()
 
             # Optional one-time admin bootstrap for hosted deployments.
             admin_name = os.environ.get("ADMIN_BOOTSTRAP_NAME", "").strip()
