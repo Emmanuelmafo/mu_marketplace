@@ -189,7 +189,19 @@ button::before,button::after,
 a::before,a::after,
 [role="button"]::before,[role="button"]::after,
 input[type="submit"]::before,input[type="submit"]::after,
-input[type="button"]::before,input[type="button"]"]::after{
+input[type="button"]::before,input[type="button"]::after{
+  content:none!important;
+  display:none!important;
+  background-image:none!important;
+}
+
+/* Final global cleanup: suppress arrow decorations added by CSS. */
+button::after,button::before,
+.btn::after,.btn::before,
+.button::after,.button::before,
+.dashboard-grid .card a::after,
+.product .buy::after,
+.home-product-view::after{
   content:none!important;
   display:none!important;
   background-image:none!important;
