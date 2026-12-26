@@ -13,7 +13,7 @@ def _commission_for_price(price):
     return 15.0 + 5.0 * math.floor((price - 100.0) / 100.0)
 
 
-def get_public_products(search="", category_id=None, min_price=None, max_price=None, sort="newest"):
+def get_public_products(search="", category_id=None, min_price=None, max_price=None, sort="newest", limit=48):
     connection = get_db_connection()
     try:
         sql = """
@@ -50,7 +50,14 @@ def get_public_products(search="", category_id=None, min_price=None, max_price=N
             "price_high": "products.price DESC, products.id DESC",
             "name": "products.name COLLATE NOCASE ASC"
         }.get(sort, "products.created_at DESC, products.id DESC")
-        sql += " ORDER BY " + order_by
+        # Bound catalogue results so a large inventory cannot create an enormous page.
+        try:
+            limit = int(limit)
+        except (TypeError, ValueError):
+            limit = 48
+        limit = max(1, min(limit, 100))
+        sql += " ORDER BY " + order_by + " LIMIT ?"
+        params.append(limit)
         return connection.execute(sql, params).fetchall()
     finally:
         connection.close()
