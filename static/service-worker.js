@@ -1,10 +1,8 @@
-const CACHE_NAME = "mu-marketplace-static-v6";
+const CACHE_NAME = "mu-marketplace-static-v7";
 const STATIC_ASSETS = [
   "/static/css/style.css",
   "/static/js/pull-to-refresh.js",
   "/static/js/script.js",
-  "/static/images/branding/mu-marketplace-logo.png",
-  "/static/images/branding/search-icon.png",
   "/static/images/categories/all.webp",
   "/static/images/categories/accessories.webp",
   "/static/images/categories/beauty.webp",
@@ -15,13 +13,11 @@ const STATIC_ASSETS = [
   "/static/images/categories/home.webp",
   "/static/images/categories/sports.webp",
   "/static/images/pwa/icon-192.png",
-  "/static/images/pwa/icon-512.png",
-  "/static/images/pwa/icon-512-maskable.png"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
+    caches.open(CACHE_NAME).then((cache) => Promise.allSettled(STATIC_ASSETS.map((asset) => cache.add(asset))))
   );
   self.skipWaiting();
 });

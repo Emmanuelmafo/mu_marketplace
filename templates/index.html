@@ -415,7 +415,7 @@
 <style id="mu-equal-seller-cta-buttons">
 #sell-on-mu .seller-cta-actions{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:790px;margin:0 auto}
 #sell-on-mu .seller-cta-button{display:flex!important;align-items:center;justify-content:center;width:100%!important;max-width:none!important;min-height:46px;box-sizing:border-box;margin:0!important;padding:12px 18px!important;text-align:center;}
-@media(max-width:600px){#sell-on-mu .seller-cta-actions{width:100%}#sell-on-mu .seller-cta-button{width:100%!important}}
+@media(max-width:600px){ #sell-on-mu .seller-cta-actions{width:100%} #sell-on-mu .seller-cta-button{width:100%!important}}
 </style>
 </head>
 
@@ -528,25 +528,25 @@
 
         <div class="category-grid">
             <button type="button" class="category category-filter active" data-category="all">
-                <img class="category-image" src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=900&q=85" alt="A selection of marketplace products" loading="lazy">
+                <img class="category-image" src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=85" alt="A selection of marketplace products" loading="lazy">
                 <h3>All Categories</h3>
             </button>
             {% for category_name, category_products in home_products|groupby('category_name') %}
                 {% set display_category = category_name or 'Other Products' %}
                 {% set category_key = display_category|lower %}
-                {% set category_image = 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=900&q=85' %}
+                {% set category_image = 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=85' %}
                 {% if 'cloth' in category_key or 'clothing' in category_key or 'fashion' in category_key or 'apparel' in category_key or 'wear' in category_key %}
-                    {% set category_image = 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85' %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'shoe' in category_key or 'footwear' in category_key %}
                     {% set category_image = 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'electronic' in category_key or 'phone' in category_key or 'computer' in category_key or 'laptop' in category_key or 'tech' in category_key %}
                     {% set category_image = 'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'book' in category_key or 'stationery' in category_key or 'education' in category_key %}
-                    {% set category_image = 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85' %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'home' in category_key or 'furniture' in category_key or 'decor' in category_key or 'kitchen' in category_key %}
-                    {% set category_image = 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85' %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'sport' in category_key or 'fitness' in category_key or 'gym' in category_key %}
-                    {% set category_image = 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=85' %}
+                    {% set category_image = 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'grocery' in category_key or 'food' in category_key or 'drink' in category_key %}
                     {% set category_image = 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85' %}
                 {% elif 'beauty' in category_key or 'cosmetic' in category_key or 'skin' in category_key or 'personal care' in category_key %}
@@ -582,7 +582,7 @@
                         {% for product in category_products %}
                             <article class="home-product-card">
                                 {% if product.image %}
-                                    <img src="{{ product.image|image_src }}" alt="{{ product.name }}">
+                                    <img src="{{ product.image|image_src }}" alt="{{ product.name }}" loading="lazy" decoding="async">
                                 {% else %}
                                     <div class="home-product-no-image">No image available</div>
                                 {% endif %}
@@ -1082,7 +1082,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .hero::after{z-index:1!important;}
 .hero>*{z-index:2!important;}
 .category-image{object-fit:cover!important;}
-</style><script id="mu-remove-button-arrows">(function(){var re=/[→←➜➝⇒↗↘⟶⟵⇢⇠]/g;function one(e){if(!e||!e.matches||!e.matches('button,a,[role="button"],input[type="submit"],input[type="button"]'))return;if(e.tagName==="INPUT"){e.value=(e.value||"").replace(re,"").replace(/\s{2,}/g," ").trim();return;}var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(re,"").replace(/\s{2,}/g," ");e.querySelectorAll('[class*="arrow"],[class*="chevron"],[aria-label*="arrow" i]').forEach(function(x){x.remove();});}function clean(r){if(r.nodeType!==1)return;one(r);r.querySelectorAll('button,a,[role="button"],input[type="submit"],input[type="button"]').forEach(one);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){clean(document.body);});else clean(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(clean);});}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+</style>
 </body>
 </html>
 

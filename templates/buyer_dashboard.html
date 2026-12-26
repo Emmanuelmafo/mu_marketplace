@@ -1044,7 +1044,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </style>
 
 
-<script id="mu-remove-button-arrows">(function(){var re=/[→←➜➝⇒↗↘⟶⟵⇢⇠]/g;function cleanOne(el){if(!el||!el.matches||!el.matches('button,a,[role="button"],input[type="submit"],input[type="button"]'))return;if(el.tagName==="INPUT"){el.value=(el.value||"").replace(re,"").replace(/\s{2,}/g," ").trim();return;}var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(re,"").replace(/\s{2,}/g," ");el.querySelectorAll('[class*="arrow"],[class*="chevron"],[aria-label*="arrow" i]').forEach(function(x){x.remove();});}function clean(root){if(root.nodeType!==1)return;cleanOne(root);root.querySelectorAll('button,a,[role="button"],input[type="submit"],input[type="button"]').forEach(cleanOne);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){clean(document.body);});else clean(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(clean);});}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+
 </body>
 </html>
 

@@ -1449,7 +1449,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </style>
 
 
-<script id="mu-remove-button-arrows">(function(){var re=/[→←➜➝⇒↗↘⟶⟵⇢⇠]/g;function clean(root){root.querySelectorAll('button,a,[role="button"],input[type="submit"],input[type="button"]').forEach(function(el){if(el.tagName==="INPUT"){el.value=(el.value||"").replace(re,"").replace(/\s{2,}/g," ").trim();return;}var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(re,"").replace(/\s{2,}/g," ");el.querySelectorAll('[class*="arrow"],[class*="chevron"],[aria-label*="arrow" i]').forEach(function(icon){icon.remove();});});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){clean(document);});else clean(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('button,a,[role="button"],input[type="submit"],input[type="button"]')){var wrap=document.createElement("div");wrap.appendChild(n.cloneNode(true));clean(wrap);n.replaceWith(wrap.firstChild);}else clean(n);}});});}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+
 </body>
 </html> id="admin-login-management"
 

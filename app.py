@@ -3,6 +3,7 @@ import os
 import asyncio
 import smtplib
 import uuid
+import threading
 
 from email.message import EmailMessage
 
@@ -147,6 +148,29 @@ def create_app():
 
     app.config.from_object("config.Config")
 
+    # Apply one shared visual system and control cleanup to every rendered page.
+    @app.after_request
+    def inject_marketplace_design(response):
+        if response.mimetype == "text/html":
+            try:
+                html = response.get_data(as_text=True)
+                if "</head>" in html and "premium-marketplace.css" not in html:
+                    html = html.replace(
+                        "</head>",
+                        '<link rel="stylesheet" href="/static/css/premium-marketplace.css?v=1"></head>',
+                        1
+                    )
+                if "</body>" in html and "premium-marketplace.js" not in html:
+                    html = html.replace(
+                        "</body>",
+                        '<script src="/static/js/premium-marketplace.js?v=1" defer></script></body>',
+                        1
+                    )
+                response.set_data(html)
+            except (UnicodeDecodeError, RuntimeError):
+                pass
+        return response
+
     # Convert stored image references into browser-ready URLs.
     def image_src(image_reference):
         if not image_reference:
@@ -230,57 +254,89 @@ def create_app():
             return False
         return extension in ("jpg", "jpeg") if detected == "jpg" else extension == detected
 
-    # Initialize database
-    init_db()
+    # Initialize the database only when a dynamic page/API request needs it.
+    # Vercel routes static assets through the Flask runtime in this project;
+    # running every schema migration for each CSS, JS, image and service-worker
+    # request caused avoidable cold-start delays.
+    database_ready = False
+    database_lock = threading.Lock()
 
-    # Optional one-time admin bootstrap for hosted deployments.
-    # Set ADMIN_BOOTSTRAP_NAME, ADMIN_BOOTSTRAP_EMAIL and
-    # ADMIN_BOOTSTRAP_PASSWORD in the hosting environment. Never commit
-    # the password to source control.
-    admin_name = os.environ.get("ADMIN_BOOTSTRAP_NAME", "").strip()
-    admin_email = os.environ.get("ADMIN_BOOTSTRAP_EMAIL", "").strip().lower()
-    admin_password = os.environ.get("ADMIN_BOOTSTRAP_PASSWORD", "")
-    if admin_name and admin_email and admin_password:
-        if "@" not in admin_email or len(admin_password) < 12:
-            raise RuntimeError(
-                "Admin bootstrap requires a valid email and a password "
-                "of at least 12 characters."
-            )
-        bootstrap_db = get_db_connection()
-        try:
-            existing_admin = bootstrap_db.execute(
-                """
-                SELECT id FROM users
-                WHERE LOWER(email)=? AND role='admin'
-                  AND COALESCE(is_deleted,0)=0
-                """,
-                (admin_email,)
-            ).fetchone()
-            password_hash = generate_password_hash(admin_password)
-            if existing_admin:
-                bootstrap_db.execute(
-                    """
-                    UPDATE users
-                    SET password_hash = ?, full_name = ?
-                    WHERE id = ?
-                    """,
-                    (password_hash, admin_name, existing_admin["id"])
-                )
-            else:
-                bootstrap_db.execute(
-                    """
-                    INSERT INTO users(full_name,email,phone,password_hash,role)
-                    VALUES(?,?, '', ?, 'admin')
-                    """,
-                    (admin_name, admin_email, password_hash)
-                )
-            bootstrap_db.commit()
-        except Exception:
-            bootstrap_db.rollback()
-            app.logger.exception("Admin bootstrap failed")
-            raise
-        finally:
-            bootstrap_db.close()
+    def ensure_database_initialized():
+        nonlocal database_ready
+        if database_ready:
+            return
+        with database_lock:
+            if database_ready:
+                return
+            schema_check = get_db_connection()
+            try:
+                schema_marker = schema_check.execute(
+                    "SELECT version FROM marketplace_schema_meta WHERE version=1"
+                ).fetchone()
+                schema_ready = schema_marker is not None
+            except Exception:
+                schema_check.rollback()
+                schema_ready = False
+            finally:
+                schema_check.close()
+
+            if not schema_ready:
+                init_db()
+
+            # Optional one-time admin bootstrap for hosted deployments.
+            admin_name = os.environ.get("ADMIN_BOOTSTRAP_NAME", "").strip()
+            admin_email = os.environ.get("ADMIN_BOOTSTRAP_EMAIL", "").strip().lower()
+            admin_password = os.environ.get("ADMIN_BOOTSTRAP_PASSWORD", "")
+            if admin_name and admin_email and admin_password:
+                if "@" not in admin_email or len(admin_password) < 12:
+                    raise RuntimeError(
+                        "Admin bootstrap requires a valid email and a password "
+                        "of at least 12 characters."
+                    )
+                bootstrap_db = get_db_connection()
+                try:
+                    existing_admin = bootstrap_db.execute(
+                        """
+                        SELECT id FROM users
+                        WHERE LOWER(email)=? AND role='admin'
+                          AND COALESCE(is_deleted,0)=0
+                        """,
+                        (admin_email,)
+                    ).fetchone()
+                    password_hash = generate_password_hash(admin_password)
+                    if existing_admin:
+                        bootstrap_db.execute(
+                            """
+                            UPDATE users
+                            SET password_hash = ?, full_name = ?
+                            WHERE id = ?
+                            """,
+                            (password_hash, admin_name, existing_admin["id"])
+                        )
+                    else:
+                        bootstrap_db.execute(
+                            """
+                            INSERT INTO users(full_name,email,phone,password_hash,role)
+                            VALUES(?,?, '', ?, 'admin')
+                            """,
+                            (admin_name, admin_email, password_hash)
+                        )
+                    bootstrap_db.commit()
+                except Exception:
+                    bootstrap_db.rollback()
+                    app.logger.exception("Admin bootstrap failed")
+                    raise
+                finally:
+                    bootstrap_db.close()
+            database_ready = True
+
+    @app.before_request
+    def initialize_database_for_dynamic_requests():
+        # Static assets must never trigger database connection or migrations.
+        if request.path.startswith("/static/") or request.path == "/service-worker.js":
+            return None
+        ensure_database_initialized()
+        return None
 
     @app.before_request
     def enforce_marketplace_open_status():
@@ -398,72 +454,6 @@ def create_app():
         }
         if request.endpoint in public_indexable_endpoints:
             response.headers["X-Robots-Tag"] = "index, follow"
-        return response
-
-    @app.after_request
-    def remove_arrows_from_all_buttons(response):
-        """Remove arrow glyphs/decorations from buttons across every rendered page."""
-        if response.mimetype == "text/html" and not response.direct_passthrough:
-            try:
-                html = response.get_data(as_text=True)
-                # Remove literal arrow glyphs and common HTML encodings from
-                # rendered page markup. This covers labels authored directly
-                # in templates, not only CSS pseudo-elements.
-                for arrow in (
-                    "→", "➜", "➞", "➝", "⟶", "⇒", "⟹", "➤", "➔", "➙", "↗", "↠",
-                    "&rarr;", "&rightarrow;", "&#8594;", "&#x2192;",
-                    "&#10132;", "&#x279C;", "&#10140;", "&#x27A4;"
-                ):
-                    html = html.replace(arrow, "")
-                cleanup = r"""
-<style id="mu-global-no-button-arrows">
-button::before,button::after,
-[role="button"]::before,[role="button"]::after,
-a.btn::before,a.btn::after,a.button::before,a.button::after,
-a[class*="btn"]::before,a[class*="btn"]::after,
-a[class*="button"]::before,a[class*="button"]::after {
-  content:none!important; display:none!important; visibility:hidden!important;
-}
-</style>
-<script id="mu-global-button-arrow-cleanup">
-(function(){
-  const selector='button,[role="button"],a.btn,a.button,a[class*="btn"],a[class*="button"]';
-  const arrowPattern=/[→➜➞➝⟶⇒⟹➤➔➙↗↠]/g;
-  function clean(root){
-    if(!root || !root.querySelectorAll) return;
-    const nodes=[];
-    if(root.matches && root.matches(selector)) nodes.push(root);
-    root.querySelectorAll(selector).forEach(el=>nodes.push(el));
-    nodes.forEach(el=>{
-      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
-      const texts=[];
-      while(walker.nextNode()) texts.push(walker.currentNode);
-      texts.forEach(node=>{
-        if(arrowPattern.test(node.nodeValue)){
-          arrowPattern.lastIndex=0;
-          node.nodeValue=node.nodeValue.replace(/[ \\t]*[→➜➞➝⟶⇒⟹➤➔➙↗↠]+[ \\t]*/g,' ').replace(/\\s{2,}/g,' ');
-        }
-        arrowPattern.lastIndex=0;
-      });
-    });
-  }
-  function start(){
-    clean(document);
-    new MutationObserver(records=>records.forEach(record=>{
-      record.addedNodes.forEach(node=>{if(node.nodeType===1) clean(node);});
-      if(record.type==='characterData' && record.target.parentElement) clean(record.target.parentElement);
-    })).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
-  else start();
-})();
-</script>
-"""
-                if "</body>" in html:
-                    html = html.replace("</body>", cleanup + "</body>", 1)
-                    response.set_data(html)
-            except Exception:
-                pass
         return response
 
     # Public discovery endpoints: allow search engines to crawl the storefront.
