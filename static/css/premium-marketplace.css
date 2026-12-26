@@ -48,3 +48,88 @@ body>.page-background,body>.background-image,body>.slideshow-background{display:
 footer{color:var(--mu-muted);background:#fff;border-top:1px solid var(--mu-line)}
 @media(max-width:760px){main,.wrap,.container,.page-container,.content,.dashboard-content{width:auto!important;margin-left:14px!important;margin-right:14px!important;padding-left:0!important;padding-right:0!important}.card,.panel,.form-card,.section-card,.summary-card,.tracking-card{border-radius:15px!important;padding:18px!important}.grid,.product-grid,.products-grid,.category-grid,.dashboard-grid,.stats-grid,.cards-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}button,.btn,.button,input[type=submit],.actions a,.buttons a{min-height:48px;font-size:15px!important}.table-container{overflow-x:auto}table{min-width:560px}header{gap:8px!important}header .brand-lockup h1,header .brand-lockup h2{font-size:clamp(16px,4.5vw,22px)!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Keep dashboard message and notification controls clearly visible in the top header. */
+header .top-tools,
+header .admin-header-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:10px!important;
+  flex:0 0 auto!important;
+  min-width:max-content!important;
+  overflow:visible!important;
+}
+header .top-tools .dashboard-messages-link,
+header .top-tools .icon-link,
+header .admin-header-actions .dashboard-messages-link,
+header .admin-header-actions .icon-link,
+header .home-header-actions .home-icon-link{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  flex:0 0 44px!important;
+  width:44px!important;
+  min-width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  padding:0!important;
+  margin:0!important;
+  border-radius:13px!important;
+  background:#fff!important;
+  color:#123c2c!important;
+  border:1px solid #dce8df!important;
+  z-index:40005!important;
+}
+header .top-tools .dashboard-messages-link svg,
+header .top-tools .icon-link svg,
+header .admin-header-actions .dashboard-messages-link svg,
+header .admin-header-actions .icon-link svg,
+header .home-header-actions .home-icon-link svg{
+  display:block!important;
+  width:22px!important;
+  height:22px!important;
+  visibility:visible!important;
+  opacity:1!important;
+  fill:none!important;
+  stroke:#123c2c!important;
+  stroke-width:1.9!important;
+}
+header .top-tools .notify-wrap{position:relative!important;display:block!important;flex:0 0 44px!important}
+header .top-tools .notify-count,
+header .top-tools .dashboard-message-count,
+header .admin-header-actions .notify-count,
+header .admin-header-actions .dashboard-message-count,
+header .home-header-actions .home-icon-count{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  z-index:40006!important;
+}
+@media(max-width:760px){
+  header .header-actions,
+  header .admin-header-actions{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    flex-wrap:wrap!important;
+    gap:8px!important;
+    width:auto!important;
+    min-width:0!important;
+  }
+  header .top-tools{gap:8px!important}
+  header .top-tools .dashboard-messages-link,
+  header .top-tools .icon-link,
+  header .admin-header-actions .dashboard-messages-link,
+  header .admin-header-actions .icon-link{
+    flex-basis:40px!important;
+    width:40px!important;
+    min-width:40px!important;
+    height:40px!important;
+    min-height:40px!important;
+  }
+}
