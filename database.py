@@ -907,6 +907,19 @@ def init_db():
             ON message_conversations(seller_id, updated_at)
         """)
 
+        # Record the completed schema version so later serverless cold starts
+        # can verify readiness with one small query instead of replaying every
+        # CREATE TABLE, ALTER TABLE and index migration.
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS marketplace_schema_meta (
+                version INTEGER PRIMARY KEY,
+                initialized_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+        connection.execute(
+            "INSERT OR IGNORE INTO marketplace_schema_meta(version) VALUES(1)"
+        )
+
         connection.commit()
 
         print("Marketplace database initialized successfully!")
