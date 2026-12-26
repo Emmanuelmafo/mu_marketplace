@@ -147,6 +147,29 @@ def create_app():
 
     app.config.from_object("config.Config")
 
+    # Apply one shared visual system and control cleanup to every rendered page.
+    @app.after_request
+    def inject_marketplace_design(response):
+        if response.mimetype == "text/html":
+            try:
+                html = response.get_data(as_text=True)
+                if "</head>" in html and "premium-marketplace.css" not in html:
+                    html = html.replace(
+                        "</head>",
+                        '<link rel="stylesheet" href="/static/css/premium-marketplace.css?v=1"></head>',
+                        1
+                    )
+                if "</body>" in html and "premium-marketplace.js" not in html:
+                    html = html.replace(
+                        "</body>",
+                        '<script src="/static/js/premium-marketplace.js?v=1" defer></script></body>',
+                        1
+                    )
+                response.set_data(html)
+            except (UnicodeDecodeError, RuntimeError):
+                pass
+        return response
+
     # Convert stored image references into browser-ready URLs.
     def image_src(image_reference):
         if not image_reference:
