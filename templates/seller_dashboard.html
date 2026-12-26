@@ -569,19 +569,7 @@ header .logout {
   header .icon-link { width:30px !important;height:30px !important; }
 }
 </style>
-<style id="mu-photo-seller-banner">
-.welcome {
-  position:relative; isolation:isolate; overflow:hidden;
-  min-height:190px; padding:28px clamp(18px,4vw,38px); margin:0 0 24px;
-  border-radius:18px; color:#fff;
-  background:#123c2c var(--mu-banner-photo) center 48%/cover no-repeat; transition:background-image .8s ease;
-  box-shadow:0 12px 28px rgba(10,35,25,.14);
-}
-.welcome::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,25,18,.88),rgba(5,25,18,.42))}
-.welcome h1,.welcome p{color:#fff !important;text-shadow:0 1px 8px rgba(0,0,0,.2)}
-.welcome h1{font-size:clamp(25px,3vw,36px);margin-bottom:8px}
-.welcome p{line-height:1.5}
-</style>
+
 
 
 
@@ -598,10 +586,7 @@ body::before,body::after{background-image:none!important}
 .dashboard-welcome::before,.dashboard-welcome::after,.admin-welcome::before,.admin-welcome::after,
 .hero-banner::before,.hero-banner::after,.campus-banner::before,.campus-banner::after,
 .dashboard-banner::before,.dashboard-banner::after{background-image:none!important}
-.dashboard-grid .card::before,.dashboard-grid .card::after,
-.admin-section-nav a::before,.admin-section-nav a::after{
- content:none!important;display:none!important;background-image:none!important;
-}
+
 .dashboard-grid .card,.admin-section-nav a{
  background:#152344!important;background-image:none!important;color:#fff!important;
 }
@@ -679,6 +664,13 @@ header #notificationPanel *{position:relative;z-index:1}
 }
 </style>
 <style id="mu-no-photo-backgrounds-every-page">html,body{background:#f1f5f2!important;background-image:none!important;background-attachment:initial!important}body::before,body::after,html::before,html::after{content:none!important;display:none!important;background:none!important;background-image:none!important}body{position:relative!important;isolation:auto!important}button::before,button::after,a::before,a::after,[role="button"]::before,[role="button"]::after{content:none!important;display:none!important;background-image:none!important}</style>
+<style id="mu-final-no-dashboard-photos-or-arrows">
+.welcome,.dashboard-welcome,.admin-welcome,.hero-banner,.campus-banner,.dashboard-banner{background:#104b36!important;background-image:none!important}
+.welcome::before,.welcome::after,.dashboard-welcome::before,.dashboard-welcome::after,.admin-welcome::before,.admin-welcome::after,.hero-banner::before,.hero-banner::after,.campus-banner::before,.campus-banner::after,.dashboard-banner::before,.dashboard-banner::after{content:none!important;display:none!important;background:none!important;background-image:none!important}
+.dashboard-grid .card::before,.dashboard-grid .card::after,.dashboard-grid .card:before,.dashboard-grid .card:after,.admin-section-nav a::before,.admin-section-nav a::after{content:none!important;display:none!important;background:none!important;background-image:none!important}
+.dashboard-grid .card,.admin-section-nav a{background-image:none!important}
+.dashboard-grid .card a::after,.dashboard-grid .card a::before{content:none!important;display:none!important}
+</style>
 </head>
 
 <body>
@@ -1265,27 +1257,7 @@ document.addEventListener('DOMContentLoaded', function () {
 .admin-section-nav > a .admin-nav-icon svg {stroke:currentColor !important;}
 @media(max-width:700px){.dashboard-grid > .card{padding:20px !important;}.admin-section-nav > a{min-height:74px;padding:15px !important;}}
 </style>
-<script id="mu-seller-welcome-slideshow">
-(function(){
- const images=[
-    "https://cdn.moyduz.com/images/blog/trendyol-da-satis-icin-sirket-gerekli-mi-hero.jpg",
-    "https://miro.medium.com/v2/0%2A0VlslvjfJUC-rOJy.png",
-    "https://crawlapps.com/cdn/shop/articles/What_Is_Ecommerce__A_Complete_Guide_d42bf1f4-dd00-4b60-af6f-f724ac0bc8ad.png?v=1776761315&width=1408",
-    "https://cdn.prod.website-files.com/65b168fdbcf7aad04ab75b80/673b6957c4c4fda7233c27fc_How%20Much%20Does%20Amazon%20Take%20on%20Amazon.webp",
-    "https://fulton365.com/cdn/shop/articles/Online_store_open_yours_2.png?v=1742087494",
-    "https://aieditortools.s3.eu-north-1.amazonaws.com/images/685d5807-5885-4086-8e3f-33e61d025e4b.webp"
- ];
- function init(){
-  const banner=document.querySelector(".welcome");
-  if(!banner)return;
-  let index=0;
-  const show=(n)=>banner.style.setProperty("--mu-banner-photo",'url("'+images[n]+'")');
-  show(index);
-  window.setInterval(()=>{index=(index+1)%images.length;show(index)},5500);
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
-})();
-</script>
+
 <script id="mu-remove-button-arrows">(function(){var re=/[→←➜➝⇒↗↘⟶⟵⇢⇠]/g;function one(e){if(!e||!e.matches||!e.matches('button,a,[role="button"],input[type="submit"],input[type="button"]'))return;if(e.tagName==="INPUT"){e.value=(e.value||"").replace(re,"").replace(/\s{2,}/g," ").trim();return;}var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(re,"").replace(/\s{2,}/g," ");e.querySelectorAll('[class*="arrow"],[class*="chevron"],[aria-label*="arrow" i]').forEach(function(x){x.remove();});}function clean(r){if(r.nodeType!==1)return;one(r);r.querySelectorAll('button,a,[role="button"],input[type="submit"],input[type="button"]').forEach(one);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){clean(document.body);});else clean(document.body);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(clean);});}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
 </body>
 </html>
@@ -1341,36 +1313,23 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <style id="mu-seller-visual-action-cards">
 .dashboard-grid .card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:15px!important;background:#101827!important;color:#fff!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:19px!important;box-shadow:0 12px 28px rgba(8,18,35,.2)!important}
-.dashboard-grid .card:before{content:"";display:block;width:100%;height:118px;flex:0 0 118px;border-radius:12px;background-size:cover;background-position:center}
-.dashboard-grid .card:nth-child(1):before{background-image:url("https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85")}
-.dashboard-grid .card:nth-child(2):before{background-image:url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85")}
-.dashboard-grid .card:nth-child(3):before{background-image:url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85")}
-.dashboard-grid .card:nth-child(4):before{background-image:url("https://images.unsplash.com/photo-1586880244406-556ebe35f282?auto=format&fit=crop&w=900&q=85")}
-.dashboard-grid .card:nth-child(5):before{background-image:url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85")}
-.dashboard-grid .card:nth-child(6):before{background-image:url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85")}
+
+
+
+
+
+
+
 .dashboard-grid .card h3{color:#fff!important;font-size:17px;margin:2px 0 0}
 .dashboard-grid .card p{color:#c5cfdd!important;font-size:13px;line-height:1.5;margin:0 0 4px}
 .dashboard-grid .card a{margin-top:auto;min-height:47px!important;width:100%;border-radius:12px!important;background:linear-gradient(110deg,#1685ff,#0863d5)!important;border:1px solid #459aff!important;box-shadow:0 6px 16px rgba(0,110,255,.25)!important}
-.dashboard-grid .card a:after{content:"  →";font-size:18px;margin-left:5px}
-@media(max-width:560px){.dashboard-grid .card:before{height:105px;flex-basis:105px}}
+
+@media(max-width:560px){}
 </style>
 
 <style id="mu-remove-photos-from-dashboard-buttons">
 /* Definitively remove the decorative photo blocks from every dashboard action card. */
-.dashboard-grid .card::before,
-.dashboard-grid .card:before,
-.admin-section-nav a::before,
-.admin-section-nav a:before {
-  content:none !important;
-  display:none !important;
-  background-image:none !important;
-  background:none !important;
-  height:0 !important;
-  min-height:0 !important;
-  flex:0 0 0 !important;
-  padding:0 !important;
-  margin:0 !important;
-}
+
 .dashboard-grid .card {
   background-image:none !important;
   background-color:rgba(11,24,54,.97) !important;
