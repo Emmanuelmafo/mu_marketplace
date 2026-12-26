@@ -271,7 +271,8 @@ def create_app():
             schema_check = get_db_connection()
             try:
                 schema_marker = schema_check.execute(
-                    "SELECT version FROM marketplace_schema_meta WHERE version=1"
+                    "SELECT setting_value FROM marketplace_settings WHERE setting_key=? AND setting_value=?",
+                    ("schema_version", "1")
                 ).fetchone()
                 schema_ready = schema_marker is not None
             except Exception:
