@@ -163,7 +163,7 @@ def create_app():
                 if "</body>" in html and "premium-marketplace.js" not in html:
                     html = html.replace(
                         "</body>",
-                        '<script src="/static/js/premium-marketplace.js?v=1" defer></script></body>',
+                        '<script src="/static/js/premium-marketplace.js?v=2" defer></script></body>',
                         1
                     )
                 response.set_data(html)
