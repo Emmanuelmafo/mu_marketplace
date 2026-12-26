@@ -9,8 +9,8 @@ p,li,small,label{overflow-wrap:anywhere}
 p,.muted,.subtitle,.hint,.field-help{color:var(--mu-muted)}
 a{color:var(--mu-green);text-underline-offset:3px}
 a:hover{color:var(--mu-blue)}
-header,.marketplace-sticky-header{background:#fff!important;color:var(--mu-green-dark)!important;border-bottom:1px solid var(--mu-line)!important;box-shadow:0 4px 18px rgba(20,42,76,.06)!important}
-header h1,header h2,header .brand-lockup h2,.marketplace-sticky-header h1{color:var(--mu-green-dark)!important}
+header,.marketplace-sticky-header{background:var(--mu-green-dark)!important;color:#fff!important;border-bottom:1px solid rgba(255,255,255,.12)!important;box-shadow:0 4px 18px rgba(20,42,76,.12)!important}
+header h1,header h2,header .brand-lockup h1,header .brand-lockup h2,.marketplace-sticky-header h1{color:#fff!important}
 .brand-lockup{min-width:0}
 .brand-lockup h1,.brand-lockup h2{white-space:normal;overflow-wrap:anywhere}
 .card,.panel,.form-card,.section-card,.summary-card,.summary,.account-info,.sale-card,.tracking-card,.empty-state,.empty,.cart-item,.product-card,.admin-section-content,.notification-panel,.message-card,.product-detail,.form-section,.dashboard-card{background:var(--mu-surface)!important;color:var(--mu-navy)!important;border:1px solid var(--mu-line)!important;border-radius:var(--mu-radius)!important;box-shadow:var(--mu-shadow)!important}
