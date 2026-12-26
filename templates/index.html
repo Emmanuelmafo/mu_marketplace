@@ -582,7 +582,7 @@
                         {% for product in category_products %}
                             <article class="home-product-card">
                                 {% if product.image %}
-                                    <img src="{{ product.image|image_src }}" alt="{{ product.name }}">
+                                    <img src="{{ product.image|image_src }}" alt="{{ product.name }}" loading="lazy" decoding="async">
                                 {% else %}
                                     <div class="home-product-no-image">No image available</div>
                                 {% endif %}
