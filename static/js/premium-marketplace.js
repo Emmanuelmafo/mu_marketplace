@@ -22,7 +22,7 @@
     if(el.tagName==="INPUT")return;
     var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[],node;
     while((node=walker.nextNode()))nodes.push(node);
-    nodes.forEach(function(textNode){textNode.nodeValue=textNode.nodeValue.replace(arrowPattern,"").replace(/\\s{2,}/g," ");});
+    nodes.forEach(function(textNode){var cleaned=textNode.nodeValue.replace(arrowPattern,"").replace(/\\s{2,}/g," ");if(cleaned!==textNode.nodeValue)textNode.nodeValue=cleaned;});
     if(!el.getAttribute("aria-label"))el.setAttribute("aria-label",el.textContent.trim());
   }
   new MutationObserver(function(mutations){
