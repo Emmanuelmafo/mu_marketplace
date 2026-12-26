@@ -907,17 +907,11 @@ def init_db():
             ON message_conversations(seller_id, updated_at)
         """)
 
-        # Record the completed schema version so later serverless cold starts
-        # can verify readiness with one small query instead of replaying every
-        # CREATE TABLE, ALTER TABLE and index migration.
-        connection.execute("""
-            CREATE TABLE IF NOT EXISTS marketplace_schema_meta (
-                version INTEGER PRIMARY KEY,
-                initialized_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-            )
-        """)
+        # Store schema readiness in the existing settings table. This avoids
+        # replaying every migration on subsequent serverless cold starts.
         connection.execute(
-            "INSERT OR IGNORE INTO marketplace_schema_meta(version) VALUES(1)"
+            "INSERT OR IGNORE INTO marketplace_settings(setting_key, setting_value) VALUES(?, ?)",
+            ("schema_version", "1")
         )
 
         connection.commit()
