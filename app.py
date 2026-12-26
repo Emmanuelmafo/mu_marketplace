@@ -3,6 +3,7 @@ import os
 import asyncio
 import smtplib
 import uuid
+import threading
 
 from email.message import EmailMessage
 
@@ -253,57 +254,76 @@ def create_app():
             return False
         return extension in ("jpg", "jpeg") if detected == "jpg" else extension == detected
 
-    # Initialize database
-    init_db()
+    # Initialize the database only when a dynamic page/API request needs it.
+    # Vercel routes static assets through the Flask runtime in this project;
+    # running every schema migration for each CSS, JS, image and service-worker
+    # request caused avoidable cold-start delays.
+    database_ready = False
+    database_lock = threading.Lock()
 
-    # Optional one-time admin bootstrap for hosted deployments.
-    # Set ADMIN_BOOTSTRAP_NAME, ADMIN_BOOTSTRAP_EMAIL and
-    # ADMIN_BOOTSTRAP_PASSWORD in the hosting environment. Never commit
-    # the password to source control.
-    admin_name = os.environ.get("ADMIN_BOOTSTRAP_NAME", "").strip()
-    admin_email = os.environ.get("ADMIN_BOOTSTRAP_EMAIL", "").strip().lower()
-    admin_password = os.environ.get("ADMIN_BOOTSTRAP_PASSWORD", "")
-    if admin_name and admin_email and admin_password:
-        if "@" not in admin_email or len(admin_password) < 12:
-            raise RuntimeError(
-                "Admin bootstrap requires a valid email and a password "
-                "of at least 12 characters."
-            )
-        bootstrap_db = get_db_connection()
-        try:
-            existing_admin = bootstrap_db.execute(
-                """
-                SELECT id FROM users
-                WHERE LOWER(email)=? AND role='admin'
-                  AND COALESCE(is_deleted,0)=0
-                """,
-                (admin_email,)
-            ).fetchone()
-            password_hash = generate_password_hash(admin_password)
-            if existing_admin:
-                bootstrap_db.execute(
-                    """
-                    UPDATE users
-                    SET password_hash = ?, full_name = ?
-                    WHERE id = ?
-                    """,
-                    (password_hash, admin_name, existing_admin["id"])
-                )
-            else:
-                bootstrap_db.execute(
-                    """
-                    INSERT INTO users(full_name,email,phone,password_hash,role)
-                    VALUES(?,?, '', ?, 'admin')
-                    """,
-                    (admin_name, admin_email, password_hash)
-                )
-            bootstrap_db.commit()
-        except Exception:
-            bootstrap_db.rollback()
-            app.logger.exception("Admin bootstrap failed")
-            raise
-        finally:
-            bootstrap_db.close()
+    def ensure_database_initialized():
+        nonlocal database_ready
+        if database_ready:
+            return
+        with database_lock:
+            if database_ready:
+                return
+            init_db()
+
+            # Optional one-time admin bootstrap for hosted deployments.
+            admin_name = os.environ.get("ADMIN_BOOTSTRAP_NAME", "").strip()
+            admin_email = os.environ.get("ADMIN_BOOTSTRAP_EMAIL", "").strip().lower()
+            admin_password = os.environ.get("ADMIN_BOOTSTRAP_PASSWORD", "")
+            if admin_name and admin_email and admin_password:
+                if "@" not in admin_email or len(admin_password) < 12:
+                    raise RuntimeError(
+                        "Admin bootstrap requires a valid email and a password "
+                        "of at least 12 characters."
+                    )
+                bootstrap_db = get_db_connection()
+                try:
+                    existing_admin = bootstrap_db.execute(
+                        """
+                        SELECT id FROM users
+                        WHERE LOWER(email)=? AND role='admin'
+                          AND COALESCE(is_deleted,0)=0
+                        """,
+                        (admin_email,)
+                    ).fetchone()
+                    password_hash = generate_password_hash(admin_password)
+                    if existing_admin:
+                        bootstrap_db.execute(
+                            """
+                            UPDATE users
+                            SET password_hash = ?, full_name = ?
+                            WHERE id = ?
+                            """,
+                            (password_hash, admin_name, existing_admin["id"])
+                        )
+                    else:
+                        bootstrap_db.execute(
+                            """
+                            INSERT INTO users(full_name,email,phone,password_hash,role)
+                            VALUES(?,?, '', ?, 'admin')
+                            """,
+                            (admin_name, admin_email, password_hash)
+                        )
+                    bootstrap_db.commit()
+                except Exception:
+                    bootstrap_db.rollback()
+                    app.logger.exception("Admin bootstrap failed")
+                    raise
+                finally:
+                    bootstrap_db.close()
+            database_ready = True
+
+    @app.before_request
+    def initialize_database_for_dynamic_requests():
+        # Static assets must never trigger database connection or migrations.
+        if request.path.startswith("/static/") or request.path == "/service-worker.js":
+            return None
+        ensure_database_initialized()
+        return None
 
     @app.before_request
     def enforce_marketplace_open_status():
