@@ -133,3 +133,44 @@ header .home-header-actions .home-icon-count{
     min-height:40px!important;
   }
 }
+
+
+/* Final high-specificity icon contrast fix for dashboard header controls. */
+header .top-tools a.dashboard-messages-link,
+header .top-tools button#notificationBell,
+header .admin-header-actions a.dashboard-messages-link,
+header .admin-header-actions button#notificationBell{
+  color:#123c2c!important;
+  background-color:#ffffff!important;
+  -webkit-text-fill-color:#123c2c!important;
+}
+header .top-tools a.dashboard-messages-link svg,
+header .top-tools button#notificationBell svg,
+header .admin-header-actions a.dashboard-messages-link svg,
+header .admin-header-actions button#notificationBell svg{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  overflow:visible!important;
+  color:#123c2c!important;
+  stroke:#123c2c!important;
+  fill:none!important;
+}
+header .top-tools a.dashboard-messages-link svg *,
+header .top-tools button#notificationBell svg *,
+header .admin-header-actions a.dashboard-messages-link svg *,
+header .admin-header-actions button#notificationBell svg *{
+  visibility:visible!important;
+  opacity:1!important;
+  stroke:#123c2c!important;
+  fill:none!important;
+  stroke-width:2.2px!important;
+}
+header .top-tools a.dashboard-messages-link svg rect,
+header .top-tools a.dashboard-messages-link svg path,
+header .top-tools button#notificationBell svg path,
+header .admin-header-actions a.dashboard-messages-link svg rect,
+header .admin-header-actions a.dashboard-messages-link svg path,
+header .admin-header-actions button#notificationBell svg path{
+  stroke:#123c2c!important;
+}
