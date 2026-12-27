@@ -174,3 +174,35 @@ header .admin-header-actions a.dashboard-messages-link svg path,
 header .admin-header-actions button#notificationBell svg path{
   stroke:#123c2c!important;
 }
+
+
+/* Reliable text-glyph fallbacks: keep header actions visible even if inline SVGs fail. */
+header .top-tools a.dashboard-messages-link,
+header .admin-header-actions a.dashboard-messages-link{
+  font-size:0!important;
+}
+header .top-tools a.dashboard-messages-link svg,
+header .admin-header-actions a.dashboard-messages-link svg,
+header .top-tools button#notificationBell svg,
+header .admin-header-actions button#notificationBell svg{
+  display:none!important;
+}
+header .top-tools a.dashboard-messages-link::before,
+header .admin-header-actions a.dashboard-messages-link::before{
+  content:"✉"!important;
+  display:block!important;
+  color:#123c2c!important;
+  font-family:Arial,sans-serif!important;
+  font-size:26px!important;
+  font-weight:700!important;
+  line-height:1!important;
+}
+header .top-tools button#notificationBell::before,
+header .admin-header-actions button#notificationBell::before{
+  content:"🔔"!important;
+  display:block!important;
+  color:#123c2c!important;
+  font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif!important;
+  font-size:21px!important;
+  line-height:1!important;
+}
